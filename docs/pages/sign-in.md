@@ -6,9 +6,9 @@ language below it: "Português · English", the language in effect as text and t
 (`ChoiceLinks`). Choosing one changes it at once and keeps it as the sign-in page's choice (see
 `language.md`), and reloads the route so the tab's title follows.
 
-Under the card, above the language, a line in small text says that signing in accepts lume's terms,
+Under the card, above the language, a line in small text says that signing in accepts Canja's terms,
 `acceptTerms`: "By signing in, you accept the Terms of service and the Data processing agreement.
-Privacy policy." Each name links to its text on lume's site in the page's language,
+Privacy policy." Each name links to its text on Canja's site in the page's language,
 `https://lumeserve.com/pt/terms` or `/en/terms` (`platform`'s `legalUrl`), in a new tab. It shows on
 every state of the page.
 

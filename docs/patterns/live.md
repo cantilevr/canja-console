@@ -1,7 +1,7 @@
 # Live updates
 
 How a change made elsewhere, in another tab, by another owner, or by an import running on the API,
-reaches the page you're on. The API's side is in `lume-api`'s `patterns/live-updates.md`.
+reaches the page you're on. The API's side is in `canja-api`'s `patterns/live-updates.md`.
 It comes with Cellar's Import milestone; until then, pages refetch when opened and when the tab
 comes back.
 
@@ -19,7 +19,7 @@ sequenceDiagram
   autonumber
   participant R as Account route
   participant L as platform/live
-  participant API as lume-api
+  participant API as canja-api
   participant Q as Query cache
   R->>L: open the account's stream
   L->>API: GET /accounts/[accountId]/stream, with the cookie

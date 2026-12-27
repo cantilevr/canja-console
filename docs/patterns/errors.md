@@ -1,7 +1,7 @@
 # Errors
 
 Where each failure shows, so the same failure looks the same everywhere. Every call fails as a
-`LumeApiError` (see `lume-api`'s `openapi.md`).
+`LumeApiError` (see `canja-api`'s `openapi.md`).
 
 | Failure | Shows | Handled by |
 |---|---|---|
@@ -43,7 +43,7 @@ flowchart TD
   sentence, `client.api.unexpected`, or a code only a bug in Console can cause, whose sentences ask for
   it. Its first 8 characters show, small, with a copy button that copies all of it. A failure
   with no answer has no trace id, and shows no reference.
-- The client reads a 502, 503 or 504, which come from Cloudflare rather than `lume-api`, as no answer:
+- The client reads a 502, 503 or 504, which come from Cloudflare rather than `canja-api`, as no answer:
   `client.api.unreachable`.
 - `textFor(error)`, in `platform/i18n/`, finds a code's sentence in the namespace its first segment
   names (`identity.link.invalid` in `identity`), then in `platform`'s, and fills in the code's `params`;
@@ -51,7 +51,7 @@ flowchart TD
   runs with `keySeparator: false`.
 - Sentry gets every bug in Console, `client.api.unexpected`, and the codes below that only a bug in
   Console can cause, at the top of a refusal or on one of its fields, with the trace id as a tag when there's one (`reportToSentry`, from the query
-  client's errors). Never a refusal, never the API being unreachable, and never a 5xx, which `lume-api`
+  client's errors). Never a refusal, never the API being unreachable, and never a 5xx, which `canja-api`
   reports in its own project.
 - Components: shadcn's `Alert` for `FormAlert`, `Sonner` for toasts, `Empty` for the page errors.
 

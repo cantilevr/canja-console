@@ -37,7 +37,7 @@ jobs:
             } >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ ! $BRANCH =~ ^[^/]+/[^/]+$ || $BRANCH == refs/* || $BRANCH == lume-* || $BRANCH == renovate/* || $BRANCH == main ]]; then
+          if [[ ! $BRANCH =~ ^[^/]+/[^/]+$ || $BRANCH == refs/* || $BRANCH == canja-* || $BRANCH == renovate/* || $BRANCH == main ]]; then
             echo "::error::$BRANCH is not an integration branch: give one named <a>/<b>, never main, a task branch or a Renovate branch"
             exit 1
           fi

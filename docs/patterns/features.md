@@ -134,7 +134,7 @@ features/account/
 ```
 
 - A feature uses `platform/`, and another feature only through its `index.ts`.
-- A feature's folders are layers, as lume-cellar's are (its `docs/patterns/layout.md`), and lint
+- A feature's folders are layers, as canja-cellar's are (its `docs/patterns/layout.md`), and lint
   keeps what each imports (see `conventions.md`, Rules lint enforces):
 
   | In a feature | Holds | Imports, of its own feature |
@@ -147,14 +147,14 @@ features/account/
 
   Each but `storage/`, which uses only the browser, may also import `platform/` and another
   feature's `index.ts`; `components/` and `pages/` may also import `ui/`, and `model/` and `api/`
-  never do. Console differs from lume-cellar in three ways:
-  its components and pages call `api/`'s hooks, since a query runs in the browser, where lume-cellar
+  never do. Console differs from canja-cellar in three ways:
+  its components and pages call `api/`'s hooks, since a query runs in the browser, where canja-cellar
   calls the API on the server and passes the model down; a `model/` imports `platform/`, for
-  `Language`; and `api/` keeps what the browser holds through `storage/`, which lume-cellar has no
+  `Language`; and `api/` keeps what the browser holds through `storage/`, which canja-cellar has no
   need for.
 - `api/` has no `index.ts`: a page imports the hook it needs from its file.
 - `model/` holds the feature's own types for what it shows, and is the contract between `api/` and
-  its pages and components, as lume-cellar's features have: the API client's types appear only in
+  its pages and components, as canja-cellar's features have: the API client's types appear only in
   `api/`, whose hooks take and give `model/`'s types, and a type a page or a component names comes
   from `model/`, never `api/`. The shell takes no type from `api/` either: not from the file, and not
   through `index.ts`, which exports, and re-exports, no type from `api/`. A query's cache keeps the
@@ -169,7 +169,7 @@ features/account/
   `useChangeWine`'s refusal both write. A model's union the API also has, as `Product` or
   `LogoType`, lists the same values: a value only the API has fails the mapping's type check, and
   one only the model has fails where it's sent back to the API or `platform/` (`hasModule`, a
-  request). A wine's status, a string in the API's answer though lume-api only sends `DRAFT` or
+  request). A wine's status, a string in the API's answer though canja-api only sends `DRAFT` or
   `PUBLISHED`, is cast to `WineStatus`.
 - Routes live in `app/routes/`, since TanStack Router's plugin reads them only there. Each is a thin
   file: what the route needs first, its title, and which page it draws, imported from the feature's
@@ -210,11 +210,11 @@ their feature's. They hold no HTML elements and pass no `className` or `style`, 
 lives in `ui/`, and lint refuses anything else (see `conventions.md`).
 
 `ui/` holds shadcn's components, added with its CLI, and Console's own built on them. It's the one place
-HTML elements and Tailwind classes are written, and it takes every value from `lume-tokens`. It knows
-nothing about lume: no data, no API, no copy (a word a component needs for itself comes from the app's
+HTML elements and Tailwind classes are written, and it takes every value from `canja-tokens`. It knows
+nothing about Canja: no data, no API, no copy (a word a component needs for itself comes from the app's
 text through props), no router (a link is the app's own, through `asChild`).
 
-- `sm:` and `md:` switch at lume-tokens' `breakpoint.sm` and `breakpoint.md`, set through its Tailwind
+- `sm:` and `md:` switch at canja-tokens' `breakpoint.sm` and `breakpoint.md`, set through its Tailwind
   plugin in `index.css`; code that needs a breakpoint reads it from `@cantilevr/lume-tokens`' `breakpoint`
   (`useIsMobile` reads `breakpoint.md`), never a number of its own.
 - A control in `ui/` takes its height from `--control-height`: never less than 36px with a mouse and
@@ -291,7 +291,7 @@ Agents needs this too:
 
 | In `ui/` | For |
 |---|---|
-| `CopyableField` | A label and a read-only input holding a value, with Copy at its end, which says it's copied for 2 seconds: lume's MCP address, when no agent is connected |
+| `CopyableField` | A label and a read-only input holding a value, with Copy at its end, which says it's copied for 2 seconds: Canja's MCP address, when no agent is connected |
 
 ## How a page is cut into parts
 
@@ -313,8 +313,8 @@ As close to its uses as it can; it moves only when a second use needs it to.
 | Used by | Lives in | Example |
 |---|---|---|
 | One feature's pages | That feature's `components/` | `LogoField` |
-| Other features or the shell, knowing lume's data | The feature that owns the data, exported from its `index.ts` | `AccountLogo`, owned by `account`, used by `app/shell` |
-| Any page, knowing nothing of lume's data | `ui/` | A button, a field, a dialog, `ImageFrame` |
+| Other features or the shell, knowing Canja's data | The feature that owns the data, exported from its `index.ts` | `AccountLogo`, owned by `account`, used by `app/shell` |
+| Any page, knowing nothing of Canja's data | `ui/` | A button, a field, a dialog, `ImageFrame` |
 | Every feature, as machinery | `platform/` | `FormAlert`, `Reference`, `TextField` |
 
 `platform/document/` sets `data-pointer` on `<html>` when Console opens and whenever it changes:

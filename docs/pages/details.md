@@ -60,7 +60,7 @@ sequenceDiagram
   autonumber
   actor P as Person
   participant L as LogoField
-  participant API as lume-api
+  participant API as canja-api
   participant S as Storage
   P->>L: picks or drops a file
   L->>L: PNG, JPEG or WebP, up to 2 MB?

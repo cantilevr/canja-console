@@ -1,8 +1,8 @@
 # Connect an agent
 
 `/connect?authorization=<id>`, in `features/account`: where a person allows their own AI agent to work
-in one of their accounts as them (`lume-backlog` doc-46, Agents 1). The agent opens it, through
-`lume-api`'s `/oauth/authorize`, in the person's browser; `/connect?error=<code>` is where the API
+in one of their accounts as them (`canja-backlog` doc-46, Agents 1). The agent opens it, through
+`canja-api`'s `/oauth/authorize`, in the person's browser; `/connect?error=<code>` is where the API
 sends a request it can't send back to the agent. No shell: `CardPage`, as on Sign in, with the
 language below it as there.
 
@@ -22,7 +22,7 @@ The page is in `account` because it lists your accounts and reads the last one y
 - **The route is outside `_signedIn`,** as `/sign-in` is, so a request the API refused shows without
   signing in. `?error=` shows Invalid at once, calling nothing; an `authorization` that's missing or
   isn't a UUID shows Gone, calling nothing, so a malformed id never sends you to sign in first
-  (lume-api answers it as `not_found`, so its spec types the id as a string). Otherwise the route loads you as `_signedIn` does,
+  (canja-api answers it as `not_found`, so its spec types the id as a string). Otherwise the route loads you as `_signedIn` does,
   setting the language and Sentry's user, and a 401 sends you to `/sign-in?authorization=<id>`, which
   brings you back here once signed in (see `sign-in.md`).
 - **Allow and Cancel leave Console:** once either answers, the browser goes to its `redirectTo` with

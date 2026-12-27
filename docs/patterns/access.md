@@ -52,7 +52,7 @@ failures are in `errors.md`.
 sequenceDiagram
   participant P as A page
   participant Q as Query client
-  participant A as lume-api
+  participant A as canja-api
   participant R as Router
   P->>A: an action or a read
   A-->>Q: 403 access.denied or product.off
