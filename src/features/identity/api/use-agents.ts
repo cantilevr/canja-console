@@ -1,4 +1,4 @@
-import { type AgentResponse, getListAgentsQueryKey, listAgents } from "@cantilevr/lume-api-client";
+import { type AgentResponse, getListAgentsQueryKey, listAgents } from "@cantilevr/canja-api-client";
 import { type QueryClient, queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import type { ConnectedAgent } from "@/features/identity/model/connected-agent";
 

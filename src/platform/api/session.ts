@@ -1,4 +1,4 @@
-import { getGetMeQueryKey, LumeApiError } from "@cantilevr/lume-api-client";
+import { getGetMeQueryKey, LumeApiError } from "@cantilevr/canja-api-client";
 import type { QueryClient, QueryMeta } from "@tanstack/react-query";
 
 export function isSignedOut(error: unknown) {

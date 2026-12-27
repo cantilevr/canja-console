@@ -1,4 +1,7 @@
-import { permissionOf, useChangeSheet as useChangeSheetMutation } from "@cantilevr/lume-api-client";
+import {
+  permissionOf,
+  useChangeSheet as useChangeSheetMutation,
+} from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { reloadAfterRefusal } from "./reload-after-refusal";
 import { reloadWineLists } from "./reload-wine-lists";

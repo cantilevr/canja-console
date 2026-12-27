@@ -1,4 +1,4 @@
-import type { Money } from "@cantilevr/lume-api-client";
+import type { Money } from "@cantilevr/canja-api-client";
 import { useId } from "react";
 import { type FieldError, type FieldValues, type Path, useController } from "react-hook-form";
 import { describedBy, FieldFrame } from "./field-frame";

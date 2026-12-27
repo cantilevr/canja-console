@@ -1,4 +1,4 @@
-import { clientCodes, refusalCodes } from "@cantilevr/lume-api-client";
+import { clientCodes, refusalCodes } from "@cantilevr/canja-api-client";
 import i18next from "i18next";
 import { describe, expect, it } from "vitest";
 import { changeLanguage } from "@/platform/i18n/language";

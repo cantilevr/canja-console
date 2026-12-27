@@ -1,4 +1,4 @@
-import { codeOf, LumeApiError } from "@cantilevr/lume-api-client";
+import { codeOf, LumeApiError } from "@cantilevr/canja-api-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import {

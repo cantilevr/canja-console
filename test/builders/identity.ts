@@ -1,4 +1,4 @@
-import type { AgentResponse, AuthorizationResponse, MeResponse } from "@cantilevr/lume-api-client";
+import type { AgentResponse, AuthorizationResponse, MeResponse } from "@cantilevr/canja-api-client";
 
 export function aMe(me: Partial<MeResponse> = {}): MeResponse {
   return {

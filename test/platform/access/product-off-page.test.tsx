@@ -1,4 +1,4 @@
-import { changeMe } from "@cantilevr/lume-api-client";
+import { changeMe } from "@cantilevr/canja-api-client";
 import type { QueryClient } from "@tanstack/react-query";
 import { anAccount } from "@test/builders/account";
 import { screen, waitFor } from "@testing-library/react";

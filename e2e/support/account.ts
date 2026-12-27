@@ -1,5 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { AccountResponse, ChangeLanguagesRequest, Language } from "@cantilevr/lume-api-client";
+import type {
+  AccountResponse,
+  ChangeLanguagesRequest,
+  Language,
+} from "@cantilevr/canja-api-client";
 import { expect, type Page } from "@playwright/test";
 import { CONSOLE_URL } from "./services.ts";
 

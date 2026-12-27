@@ -1,4 +1,9 @@
-import { getGetMeQueryKey, getMe, LumeApiError, type MeResponse } from "@cantilevr/lume-api-client";
+import {
+  getGetMeQueryKey,
+  getMe,
+  LumeApiError,
+  type MeResponse,
+} from "@cantilevr/canja-api-client";
 import { type QueryClient, queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { redirect } from "@tanstack/react-router";
 import type { Me } from "@/features/identity/model/me";

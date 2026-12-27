@@ -1,4 +1,4 @@
-import type { WineResponse, WineResponsePage } from "@cantilevr/lume-api-client";
+import type { WineResponse, WineResponsePage } from "@cantilevr/canja-api-client";
 import { anAccount, aPageOf } from "@test/builders/account";
 import { aMe } from "@test/builders/identity";
 import { anOwner, aPerson } from "@test/builders/people";

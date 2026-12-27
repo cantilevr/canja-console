@@ -1,4 +1,4 @@
-import { getSuggestQueryKey, suggest } from "@cantilevr/lume-api-client";
+import { getSuggestQueryKey, suggest } from "@cantilevr/canja-api-client";
 import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { SuggestField } from "@/features/cellar/model/suggestion";

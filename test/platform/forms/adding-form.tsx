@@ -3,7 +3,7 @@ import {
   type AddWineRequest,
   schemas,
   type WineResponse,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import {
   createMemoryHistory,
   createRootRoute,

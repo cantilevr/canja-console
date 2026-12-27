@@ -1,4 +1,4 @@
-import { configure } from "@cantilevr/lume-api-client";
+import { configure } from "@cantilevr/canja-api-client";
 import { http, HttpResponse, type JsonBodyType } from "msw";
 import { setupServer } from "msw/node";
 import { onTestFinished } from "vitest";

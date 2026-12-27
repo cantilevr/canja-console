@@ -1,4 +1,4 @@
-import { addWine, type AddWineRequest, schemas } from "@cantilevr/lume-api-client";
+import { addWine, type AddWineRequest, schemas } from "@cantilevr/canja-api-client";
 import { render } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import type { WineResponse } from "@cantilevr/lume-api-client";
+import type { WineResponse } from "@cantilevr/canja-api-client";
 import { http, HttpResponse } from "msw";
 import type { WineStatus } from "@/features/cellar/model/wine";
 import { API_URL } from "@/platform/testing/api";

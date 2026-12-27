@@ -1,4 +1,4 @@
-import { getListWinesQueryKey } from "@cantilevr/lume-api-client";
+import { getListWinesQueryKey } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { answerWineCounts } from "@test/builders/wine";
 import { renderHook, waitFor } from "@testing-library/react";

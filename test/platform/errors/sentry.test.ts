@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import * as Sentry from "@sentry/react";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { reportBug, reportToSentry } from "@/platform/errors/sentry";

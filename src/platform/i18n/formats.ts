@@ -1,4 +1,4 @@
-import type { Money } from "@cantilevr/lume-api-client";
+import type { Money } from "@cantilevr/canja-api-client";
 import { type Language, localeOf } from "./language";
 
 export function formattedMoney(money: Money, language: Language) {

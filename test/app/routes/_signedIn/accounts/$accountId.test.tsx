@@ -1,4 +1,4 @@
-import { getGetAccountQueryKey } from "@cantilevr/lume-api-client";
+import { getGetAccountQueryKey } from "@cantilevr/canja-api-client";
 import { anAccount } from "@test/builders/account";
 import { aMe } from "@test/builders/identity";
 import { aPerson } from "@test/builders/people";

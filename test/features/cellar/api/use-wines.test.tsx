@@ -1,4 +1,4 @@
-import type { WineResponsePage } from "@cantilevr/lume-api-client";
+import type { WineResponsePage } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { aPageOf } from "@test/builders/account";
 import { aWine } from "@test/builders/wine";

@@ -1,4 +1,4 @@
-import { type AccountResponse, permissionOf } from "@cantilevr/lume-api-client";
+import { type AccountResponse, permissionOf } from "@cantilevr/canja-api-client";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { accountOf } from "./use-account";
 import { myAccountsQuery } from "./use-my-accounts";

@@ -1,4 +1,4 @@
-import { getCountNamedOnlyInQueryOptions } from "@cantilevr/lume-api-client";
+import { getCountNamedOnlyInQueryOptions } from "@cantilevr/canja-api-client";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Language } from "@/platform/i18n/language";
 

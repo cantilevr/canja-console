@@ -3,9 +3,9 @@ import {
   getAuthorization,
   getGetAuthorizationQueryKey,
   LumeApiError,
-} from "@cantilevr/lume-api-client";
+  schemas,
+} from "@cantilevr/canja-api-client";
 import { type QueryClient, queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { z } from "zod";
 import type { Authorization } from "@/features/identity/model/authorization";
 
 function authorizationQuery(id: string) {
@@ -22,7 +22,7 @@ function authorizationOf(authorization: AuthorizationResponse): Authorization {
 }
 
 export function isAuthorizationId(id: unknown): id is string {
-  return z.uuid().safeParse(id).success;
+  return schemas.GetAuthorizationParams.shape.id.safeParse(id).success;
 }
 
 export function signInHrefFor(authorizationId: string) {

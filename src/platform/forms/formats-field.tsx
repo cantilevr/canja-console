@@ -1,4 +1,4 @@
-import type { OfferRequest } from "@cantilevr/lume-api-client";
+import type { OfferRequest } from "@cantilevr/canja-api-client";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   type ArrayPath,

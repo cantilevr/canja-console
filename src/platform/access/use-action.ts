@@ -1,4 +1,4 @@
-import type { Permission } from "@cantilevr/lume-api-client";
+import type { Permission } from "@cantilevr/canja-api-client";
 
 type Mutation<Variables, Result> = {
   mutateAsync: (variables: Variables) => Promise<Result>;

@@ -53,9 +53,9 @@ flowchart TB
   identity["features/identity"]
   account["features/account"]
   platform["platform/"]
-  client["lume-api-client"]
+  client["canja-api-client"]
   ui["ui/"]
-  tokens["lume-tokens"]
+  tokens["canja-tokens"]
   app --> identity
   app --> account
   app --> cellar
@@ -215,7 +215,7 @@ nothing about Canja: no data, no API, no copy (a word a component needs for itse
 text through props), no router (a link is the app's own, through `asChild`).
 
 - `sm:` and `md:` switch at canja-tokens' `breakpoint.sm` and `breakpoint.md`, set through its Tailwind
-  plugin in `index.css`; code that needs a breakpoint reads it from `@cantilevr/lume-tokens`' `breakpoint`
+  plugin in `index.css`; code that needs a breakpoint reads it from `@cantilevr/canja-tokens`' `breakpoint`
   (`useIsMobile` reads `breakpoint.md`), never a number of its own.
 - A control in `ui/` takes its height from `--control-height`: never less than 36px with a mouse and
   44px on touch, whatever size shadcn gives it.

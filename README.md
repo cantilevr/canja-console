@@ -6,7 +6,7 @@ is in `canja-backlog` (the Console document); this repo holds its code and its o
 ## Setup
 
 - Node 26 and pnpm, as `package.json` names them.
-- `@cantilevr/lume-tokens` comes from GitHub Packages: `.npmrc` names the registry, and a token with
+- `@cantilevr/canja-tokens` comes from GitHub Packages: `.npmrc` names the registry, and a token with
   `read:packages` goes in your own `~/.npmrc` as `//npm.pkg.github.com/:_authToken=<token>`.
 - `git config core.hooksPath .githooks` once, so format, lint, types and unit tests are checked before
   every commit and commitlint checks every commit message.

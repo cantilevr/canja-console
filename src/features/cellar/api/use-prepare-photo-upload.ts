@@ -3,7 +3,7 @@ import {
   permissionOf,
   schemas,
   usePreparePhotoUpload as usePreparePhotoUploadMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import type { PhotoUpload, UploadTarget } from "@/features/cellar/model/upload";
 import { useAction } from "@/platform/access/use-action";
 

@@ -1,4 +1,4 @@
-import type { AccountResponse } from "@cantilevr/lume-api-client";
+import type { AccountResponse } from "@cantilevr/canja-api-client";
 import { type QueryClient, useQuery } from "@tanstack/react-query";
 import i18next from "i18next";
 import { useTranslation } from "react-i18next";

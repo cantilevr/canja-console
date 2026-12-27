@@ -1,4 +1,4 @@
-import type { AccountResponse, MeResponse, Permission } from "@cantilevr/lume-api-client";
+import type { AccountResponse, MeResponse, Permission } from "@cantilevr/canja-api-client";
 import { anAccount } from "./account";
 import { aMe } from "./identity";
 import type { Person } from "@/platform/testing/render-route";

@@ -1,4 +1,7 @@
-import { permissionOf, useChangePhoto as useChangePhotoMutation } from "@cantilevr/lume-api-client";
+import {
+  permissionOf,
+  useChangePhoto as useChangePhotoMutation,
+} from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { reloadAfterRefusal } from "./reload-after-refusal";
 import { reloadWineLists } from "./reload-wine-lists";

@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import type { QueryClient, QueryMeta } from "@tanstack/react-query";
 
 type Meta = { meta?: QueryMeta };

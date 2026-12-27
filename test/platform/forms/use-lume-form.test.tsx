@@ -1,4 +1,4 @@
-import { type AddWineRequest, requestSignInLink, schemas } from "@cantilevr/lume-api-client";
+import { type AddWineRequest, requestSignInLink, schemas } from "@cantilevr/canja-api-client";
 import { aWine } from "@test/builders/wine";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";

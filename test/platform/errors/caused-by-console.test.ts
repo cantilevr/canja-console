@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import { describe, expect, it } from "vitest";
 import { causedByConsole } from "@/platform/errors/caused-by-console";
 

@@ -3,7 +3,7 @@ import {
   changeAccountDetails,
   getAccount,
   schemas,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import {
   createMemoryHistory,
   createRootRoute,

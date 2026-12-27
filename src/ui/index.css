@@ -2,9 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
-@import "@cantilevr/lume-tokens/tokens.css";
+@import "@cantilevr/canja-tokens/tokens.css";
 
-@plugin "@cantilevr/lume-tokens/tailwind";
+@plugin "@cantilevr/canja-tokens/tailwind";
 
 @theme inline {
   --font-heading: var(--font-sans);

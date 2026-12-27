@@ -3,7 +3,7 @@ import {
   getListAgentsQueryKey,
   permissionOf,
   useDisconnectAgent as useDisconnectAgentMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAction } from "@/platform/access/use-action";
 

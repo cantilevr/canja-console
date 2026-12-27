@@ -1,4 +1,4 @@
-import { getGetMeQueryKey } from "@cantilevr/lume-api-client";
+import { getGetMeQueryKey } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { aMe } from "@test/builders/identity";
 import { act, renderHook, screen, waitFor } from "@testing-library/react";

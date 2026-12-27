@@ -51,7 +51,7 @@ const useActionPermission = [
 }));
 
 const noClientImportExpression = {
-  selector: "ImportExpression[source.value=/^@cantilevr\\/lume-api-client/]",
+  selector: "ImportExpression[source.value=/^@cantilevr\\/canja-api-client/]",
   message: "Only a feature's api/ and platform/ import the client.",
 };
 
@@ -90,7 +90,7 @@ const noParentImportExpression = {
 };
 
 const noClient = {
-  group: ["@cantilevr/lume-api-client", "@cantilevr/lume-api-client/*"],
+  group: ["@cantilevr/canja-api-client", "@cantilevr/canja-api-client/*"],
   message: "Only a feature's api/ and platform/ import the client.",
 };
 

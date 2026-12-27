@@ -1,4 +1,4 @@
-import type { LumeApiError } from "@cantilevr/lume-api-client";
+import type { LumeApiError } from "@cantilevr/canja-api-client";
 import { causedByConsole } from "./caused-by-console";
 import { isUnreachable } from "@/platform/api/failures";
 import { hasSentence } from "@/platform/i18n/text-for";

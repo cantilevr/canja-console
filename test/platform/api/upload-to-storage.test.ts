@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it, vi } from "vitest";
 import { uploadToStorage } from "@/platform/api/upload-to-storage";

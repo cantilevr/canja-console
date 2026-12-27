@@ -3,7 +3,7 @@ import {
   getListMyAccountsQueryKey,
   LumeApiError,
   schemas,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { type QueryClient, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import type { Account } from "@/features/account/model/account";
 import { forgetLastAccount, rememberLastAccount } from "@/features/account/storage/last-account";

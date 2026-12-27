@@ -1,4 +1,4 @@
-import { permissionOf, useChangeMe } from "@cantilevr/lume-api-client";
+import { permissionOf, useChangeMe } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { aMe } from "@test/builders/identity";
 import { act, renderHook, waitFor } from "@testing-library/react";

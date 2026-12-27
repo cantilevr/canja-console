@@ -4,7 +4,7 @@ import {
   getGetAccountQueryKey,
   getGetMeQueryKey,
   LumeApiError,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { QueryClient } from "@tanstack/react-query";
 import { anAccount } from "@test/builders/account";
 import { anOwner } from "@test/builders/people";

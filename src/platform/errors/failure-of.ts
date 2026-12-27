@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import { causedByConsole } from "./caused-by-console";
 import type { Failure } from "./form-alert";
 import { referenceOf } from "./reference-of";
