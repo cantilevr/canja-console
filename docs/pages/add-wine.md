@@ -127,8 +127,8 @@ format is its size and units: it has no label, and none is sent.
 ## Milestones
 
 The form comes with the Catalogue milestone, when every account has Portuguese alone, so its translated
-fields are plain fields. Their PT and EN switch (LUME-202), a text kept in a removed language, and
-`listing.language.unused` (LUME-203) come with the Languages milestone's first slice.
+fields are plain fields. Their PT and EN switch (CANJA-202), a text kept in a removed language, and
+`listing.language.unused` (CANJA-203) come with the Languages milestone's first slice.
 
 ## Text
 

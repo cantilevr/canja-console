@@ -41,7 +41,7 @@ Made of `Page`, `PageHeader`, and the form, with `LanguagesField` (`ui/`'s `Chec
   between Save and the dialog. If it can't load, the dialog says "Published wines named only in
   English go back to drafts." without the number.
 - **One language** hides every language switch: Console's `TranslatedField`, on a wine, and
-  lume-cellar's, for buyers.
+  canja-cellar's, for buyers.
 - Settings shows it as "Languages", after Shared link.
 - The tab's title is "Languages · Casa Ferreira · lume".
 

@@ -1,7 +1,7 @@
-# lume-console
+# canja-console
 
 Console's own docs are under `docs/`; read `docs/README.md` first. Everything else (the task, the
-capabilities' priorities, the roadmap) is in `lume-backlog`, read through the `cantilevr` skills.
+capabilities' priorities, the roadmap) is in `canja-backlog`, read through the `cantilevr` skills.
 
 - Code is written from `docs/`: read the docs for what you're changing before changing it.
 - A change to what a doc describes updates that doc in the same commit. If a doc and the code

@@ -13,7 +13,7 @@ check in the pull request.
 `test/ui/` runs in Vitest's browser mode, in Chromium, since a height can only be measured where CSS
 is laid out; every other test runs in jsdom. Its tests share `test/ui/control-height.ts`, which sets
 the pointer and measures a control, and `test/ui/breakpoints.ts`, which gives the widths either side
-of a lume-tokens breakpoint, so a component that switches at one is tested at the token's value.
+of a canja-tokens breakpoint, so a component that switches at one is tested at the token's value.
 Its project lists the app's dependencies in `optimizeDeps.include`, so Vite bundles them before the
 first test rather than finding them mid-run and reloading the browser, which fails whichever test
 file is loading; a dependency it warns about ("optimized dependencies changed") is added there.
@@ -67,7 +67,7 @@ A dotted arrow is what a file uses without its test checking it again.
 3. Field rules are tested once per form: one refused before sending, one refused by the API.
 4. Each test makes its own world: its own handlers, its own signed-in person.
 5. What another repo owns is never tested here: Orval's code, the client's retries and keys, `codeOf`,
-   and `lume-tokens`' values. `ui/`'s own components are tested like any part, and so is shadcn's that
+   and `canja-tokens`' values. `ui/`'s own components are tested like any part, and so is shadcn's that
    Console changed: every control's height, 36px with a mouse and 44px on touch.
 6. Tests are in English; only the language tests switch it.
 7. A test's name is a sentence, and its body has `// given`, `// when` and `// then`.
@@ -116,7 +116,7 @@ renderRoute(`/accounts/${account.id}/settings/details`, { as: owner })
   tree written in the tests (`test/platform/access/in-account.tsx`), which can make its loader fail.
 
 The end-to-end tests live in `e2e/` and run in Chromium and WebKit, against the built app served by
-`vite preview`, and `lume-api`'s image, with Postgres, RustFS for storage, standing in for R2 as
+`vite preview`, and the API's image, with Postgres, RustFS for storage, standing in for R2 as
 MinIO's images can no longer be pulled, and Mailpit, which catches the email so the test can open its
 link:
 
@@ -125,7 +125,7 @@ link:
   (`@vitejs/plugin-basic-ssl`, on when Playwright sets `E2E_HTTPS`), which the browsers are told to
   accept: the API's session cookie is `Secure`, and WebKit drops a `Secure` cookie over
   `http://localhost`.
-- Each test seeds its owner and account with `lume-cli`'s `invite`, against that API, with a fresh
+- Each test seeds its owner and account with `canja-cli`'s `invite`, against that API, with a fresh
   email (`e2e/support/seed.ts`), and reads the email's sign-in link from Mailpit's API
   (`e2e/support/mailpit.ts`). The addresses and the test admin key are in `e2e/support/services.ts`.
 - A test that needs wines adds them through the API once signed in, with `addWine`
@@ -151,11 +151,11 @@ link:
 - The API runs with `lume.oauth.issuer` at its published address, `http://localhost:8080`, and
   `lume.oauth.connect-url` at the test's Console's `/connect`.
 - The API runs with `lume.email.sender` set to `smtp`, sending to Mailpit; its files settings point at
-  RustFS; its admin key's hash is a fixed test key's, which `lume-cli` is given (see `lume-api`'s
+  RustFS; its admin key's hash is a fixed test key's, which `canja-cli` is given (see `canja-api`'s
   `docs/configuration.md`).
 - The API's image is the highest version tag of `ghcr.io/cantilevr/lume-api`, which
-  `e2e/api-version.sh` reads from GHCR. Versions are only published from milestones' integration
-  branches, so it is the running milestone's latest. `lume-cli` is a pinned dev dependency from
+  `e2e/api-version.sh` reads from GHCR: the last one published under that name, since the API's newer
+  images are `ghcr.io/cantilevr/canja-api`. `canja-cli` is a pinned dev dependency from
   GitHub Packages. CI reads both with `PACKAGES_READ_TOKEN`, a `read:packages` token in the
   organisation's secrets; locally, it goes in `.env.local` (from `.env.local.example`, and ignored by
   git), which `pnpm e2e:up` loads when there is one, and `docker login ghcr.io` with it once. A token

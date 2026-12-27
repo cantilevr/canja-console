@@ -1,11 +1,11 @@
 # Agents
 
 `/accounts/{accountId}/settings/agents`, in `features/identity`: the AI agents connected to the
-account, who connected each and when, and Disconnect (`lume-backlog` doc-46, Agents 2). It needs
+account, who connected each and when, and Disconnect (`canja-backlog` doc-46, Agents 2). It needs
 `identity:agents:list`; Disconnect needs `identity:agents:disconnect`. Both are `OWNER`'s.
 
 Made of `Page`, `PageHeader` ("Agents", and its hint), and `AgentTable`, a `DataTable` of the
-agents, or `NoAgents`, a `PageMessage` with how to connect one and lume's MCP address in a
+agents, or `NoAgents`, a `PageMessage` with how to connect one and Canja's MCP address in a
 `CopyableField`; a `ConfirmDialog` for Disconnect.
 
 ## Calls
@@ -34,7 +34,7 @@ agents, or `NoAgents`, a `PageMessage` with how to connect one and lume's MCP ad
   Disconnecting an agent already gone answers 204 too, so it reads as done. A 403 `access.denied` shows
   only the access toast (`access.md`).
 - **With none,** `Empty`: "No agents connected", "Add lume to your agent, then allow it here when it
-  asks.", and lume's MCP address in a read-only field with Copy, which says "Copied" for 2 seconds,
+  asks.", and Canja's MCP address in a read-only field with Copy, which says "Copied" for 2 seconds,
   as the shared link's does. The address is the API's, `VITE_API_URL` resolved against Console's own
   origin, with `/mcp` after it: `https://api.lumeserve.com/mcp` in production.
 - Settings shows it as "Agents", after Languages, only with `identity:agents:list` (see `shell.md`).

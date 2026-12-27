@@ -1,13 +1,13 @@
-# lume-console docs
+# canja-console docs
 
-What concerns only Console. What concerns more than one repo is in `lume-backlog`; what Console does,
+What concerns only Console. What concerns more than one repo is in `canja-backlog`; what Console does,
 and in which order, is in its Console document.
 
 | Doc | Holds |
 |---|---|
 | [Conventions](conventions.md) | The tools, the rules lint enforces, CI and deploys |
 | Patterns, under `patterns/` | How every page behaves |
-| Pages, under `pages/`, one file each | Its address, what it shows, the calls it makes, its states and who owns each, its text in Portuguese and English, and, until its milestone lands, a link to its design in `lume-designs` |
+| Pages, under `pages/`, one file each | Its address, what it shows, the calls it makes, its states and who owns each, its text in Portuguese and English, and, until its milestone lands, a link to its design in `canja-designs` |
 
 ## Patterns
 
@@ -44,7 +44,7 @@ and in which order, is in its Console document.
 | [Import](pages/new-import.md) | `/accounts/{accountId}/cellar/imports/new` |
 | [An import](pages/import.md) | `/accounts/{accountId}/cellar/imports/{importId}` |
 
-The designs of pages not built yet are in one place, `Console designs`, built from `lume-designs`:
+The designs of pages not built yet are in one place, `Console designs`, built from `canja-designs`:
 https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs. A page doc links to each of its states, as
 `#<state>`. Once the milestone that builds a page lands, its designs and the links to them are
 deleted, and the page itself is the reference.

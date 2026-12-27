@@ -164,8 +164,8 @@ const form = useLumeForm({
   such as two formats alike: `useLumeForm`'s `checks`, a function of the values, trimmed, gives
   refusals shaped as the API's, `{field, code, params}`, with the API's own code, and they show as
   the API's would. They run after the schema, and don't replace its refusal of the same field. A
-  rule the spec could hold goes into the spec first, through a `lume-api` task. The code a broken rule gives
-  follows from the value type's schema (see `lume-api`'s `openapi.md`), and its sentence comes from
+  rule the spec could hold goes into the spec first, through a `canja-api` task. The code a broken rule gives
+  follows from the value type's schema (see `canja-api`'s `openapi.md`), and its sentence comes from
   the feature's text, so before sending and after, the same rule reads the same.
 - A rule that depends on what's stored is the API's alone: its field error appears under the same
   field.

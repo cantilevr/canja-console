@@ -10,7 +10,7 @@ outside an account (`/sign-in`, `/accounts`, the page for a person in no account
 | Home | The link to the home |
 | Products | One entry per product the account has on and that has a module you may use (see `access.md`). Cellar opens to Wines and, from the Import milestone, Import, each shown with its permission (`cellar:wines:list`, `cellar:imports:start`). An entry stays marked on the pages below it: Wines on Add a wine. Not drawn while there's none |
 | Settings | Opens to the account's settings: Details, Shared link, Languages and, with `identity:agents:list`, Agents |
-| You, at the bottom | Your name and email. It opens a menu with your language, ticked; lume's Terms of service, Privacy policy and Data processing agreement, each opening its text on lume's site in a new tab, in Console's language (`legalUrl`); and Sign out ([the menu](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#shell-person-menu)) |
+| You, at the bottom | Your name and email. It opens a menu with your language, ticked; Canja's Terms of service, Privacy policy and Data processing agreement, each opening its text on Canja's site in a new tab, in Console's language (`legalUrl`); and Sign out ([the menu](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#shell-person-menu)) |
 | The top bar | The button that collapses the sidebar, and where you are, as a breadcrumb: the account's name, linking to its home, then the section, then the page. A page below another shows that one before it, as a link: Cellar › Wines › Add a wine. A wine's page is named by the wine, as its title is: Cellar › Wines › Quinta do Crasto Reserva 2019. A section with no page of its own, Settings or Cellar, isn't a link |
 
 - The sidebar is open on a laptop and starts collapsed to its icons on a touch screen (`data-pointer`
@@ -36,7 +36,7 @@ outside an account (`/sign-in`, `/accounts`, the page for a person in no account
   `meta: { endsSession: true }`, which the 401 handler leaves alone, so no "Your session ended" shows.
   With no answer or a 5xx you're still signed in: you stay where you are, with the toast "Couldn't
   sign you out. Try again." (`identity`'s `signOutFailed`).
-- Below lume-tokens' `breakpoint.md`, 768px wide (a phone), the sidebar is shadcn's sheet, named
+- Below canja-tokens' `breakpoint.md`, 768px wide (a phone), the sidebar is shadcn's sheet, named
   "Menu" (`menu`), the navigation landmark as on a laptop. The designs cover only a laptop and a
   landscape tablet; the phone isn't designed yet.
 - Where there's no logo, an account shows its initials: the first letters of its name's first and last

@@ -61,7 +61,7 @@ sequenceDiagram
   actor P as Person
   participant R as Router
   participant Q as Query cache
-  participant API as lume-api
+  participant API as canja-api
   P->>R: opens /accounts/{id}/settings/details
   R->>Q: you, from the cache or the API
   Q->>API: GET /identity/me, if not cached
@@ -88,7 +88,7 @@ sequenceDiagram
   actor P as Person
   participant S as Page
   participant A as useAction
-  participant API as lume-api
+  participant API as canja-api
   participant Q as Query cache
   P->>S: Save
   S->>A: run(the changes)
@@ -110,8 +110,8 @@ sequenceDiagram
   actor P as Person
   participant C as Console
   participant Q as Query cache
-  participant API as lume-api
-  Note over API: an owner removes your role, or lume turns a product off
+  participant API as canja-api
+  Note over API: an owner removes your role, or Canja turns a product off
   P->>C: saves the details
   C->>API: PATCH /accounts/{id}
   API-->>C: 403 access.denied

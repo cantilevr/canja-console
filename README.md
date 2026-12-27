@@ -1,7 +1,7 @@
-# lume-console
+# canja-console
 
-Console: the web app where lume customers manage their whole operation, in React and Vite. What it does
-is in `lume-backlog` (the Console document); this repo holds its code and its own docs, under `docs/`.
+Console: the web app where Canja customers manage their whole operation, in React and Vite. What it does
+is in `canja-backlog` (the Console document); this repo holds its code and its own docs, under `docs/`.
 
 ## Setup
 
@@ -12,7 +12,7 @@ is in `lume-backlog` (the Console document); this repo holds its code and its ow
   every commit and commitlint checks every commit message.
 - `pnpm install`, then `pnpm exec playwright install chromium webkit`: Chromium for the tests of
   `src/ui/`, both for the end-to-end tests.
-- For the end-to-end tests, Docker, and the same token, to read `lume-api`'s image (see
+- For the end-to-end tests, Docker, and the same token, to read the API's image (see
   `docs/patterns/testing.md`): copy `.env.local.example` to `.env.local` and fill in
   `PACKAGES_READ_TOKEN`, which `pnpm e2e:up` reads, and `docker login ghcr.io` with it once.
 
