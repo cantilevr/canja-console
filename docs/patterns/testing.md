@@ -153,16 +153,13 @@ link:
 - The API runs with `lume.email.sender` set to `smtp`, sending to Mailpit; its files settings point at
   RustFS; its admin key's hash is a fixed test key's, which `canja-cli` is given (see `canja-api`'s
   `docs/configuration.md`).
-- The API's image is the highest version tag of `ghcr.io/cantilevr/lume-api`, which
-  `e2e/api-version.sh` reads from GHCR: the last one published under that name, since the API's newer
-  images are `ghcr.io/cantilevr/canja-api`. `canja-cli` is a pinned dev dependency from
-  GitHub Packages. CI reads both with `PACKAGES_READ_TOKEN`, a `read:packages` token in the
-  organisation's secrets; locally, it goes in `.env.local` (from `.env.local.example`, and ignored by
-  git), which `pnpm e2e:up` loads when there is one, and `docker login ghcr.io` with it once. A token
-  already exported under that name works too, and wins over `.env.local`.
-- The services run with Docker Compose, from `e2e/compose.yaml`, locally and in CI:
-  `pnpm e2e:up` picks the API's version and starts them, waiting until the API is ready;
-  `pnpm e2e:down` stops them and drops their data. `pnpm e2e` only runs Playwright.
+- The API's image is `ghcr.io/cantilevr/canja-api:latest`, its newest release, pulled every time.
+  `canja-cli` is a pinned dev dependency from GitHub Packages. CI reads both with
+  `PACKAGES_READ_TOKEN`, a `read:packages` token in the organisation's secrets; locally,
+  `docker login ghcr.io` once with such a token.
+- The services run with Docker Compose, from `e2e/compose.yaml`, locally and in CI: `pnpm e2e:up`
+  starts them, waiting until the API is ready; `pnpm e2e:down` stops them and drops their data.
+  `pnpm e2e` only runs Playwright.
 - The API shares RustFS's network (it runs with `network_mode: service:files`), so
   `https://localhost:9000` is storage both to the API and to the browser: the upload URLs the API
   signs work from the test. The API is published at `localhost:8080`, Mailpit's API at

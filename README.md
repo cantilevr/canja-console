@@ -12,9 +12,8 @@ is in `canja-backlog` (the Console document); this repo holds its code and its o
   every commit and commitlint checks every commit message.
 - `pnpm install`, then `pnpm exec playwright install chromium webkit`: Chromium for the tests of
   `src/ui/`, both for the end-to-end tests.
-- For the end-to-end tests, Docker, and the same token, to read the API's image (see
-  `docs/patterns/testing.md`): copy `.env.local.example` to `.env.local` and fill in
-  `PACKAGES_READ_TOKEN`, which `pnpm e2e:up` reads, and `docker login ghcr.io` with it once.
+- For the end-to-end tests, Docker, and `docker login ghcr.io` once with the same token, to pull the API's
+  image (see `docs/patterns/testing.md`).
 
 | Script | Does |
 |---|---|

@@ -116,41 +116,23 @@ and `UPLOAD_ORIGIN`, R2's S3 address, and `FILES_ORIGIN`, the files address, for
 Sentry's release is the commit: `vite.config.ts` passes Pages' `CF_PAGES_COMMIT_SHA` into the build
 as `VITE_SENTRY_RELEASE`. Sentry starts only when there's a DSN.
 
-Each merge into the integration branch, or straight into `main`, is a version (doc-6, Versions): a
-patch on every merge, 0.1.0 first, so every version Cloudflare Pages deploys has a release.
-`version.yml` comments the version a pull request releases; `release.yml`, once it merges, tags the
-merge commit `v<version>` with a GitHub release. Nothing is written back to the repo.
-`scripts/version.sh` computes the version.
-
-After an integration branch rebases onto `main` (doc-6, Tasks with no milestone), its head has no
-release. `release.yml` run by hand, given the branch, releases that head as a merge would: the next
-patch, tagged on the head, with the notes "Rebuild of <branch> at <short sha> (patch)". It takes only
-an integration branch that exists, named `<a>/<b>` and not `main`, `refs/…`, a task branch (`canja-…`)
-or a Renovate branch (`renovate/…`), and releases the commit the branch's head was when the run's job
-started, which can be after it waited for another release. A head that already carries a `v…` tag is
-already released, and the run refuses it. Anything it refuses fails before it checks out. A run that
-fails is recovered with "Re-run failed jobs"; once the head is tagged, a re-run refuses it as
-released.
-
-```sh
-gh workflow run release.yml -f branch=<integration branch>
-```
+Pages builds every commit pushed, so what is deployed is named by its commit: a merge creates no
+version, tag or release, and a rebased branch needs no rebuild.
 
 | Environment | Console | Built from | API |
 |---|---|---|---|
-| Production | `console.lumeserve.com` | `main`, so a version reaches it when `main` is fast-forwarded (doc-6, Until staging exists) or a pull request merges into it | `api.lumeserve.com` |
+| Production | `console.lumeserve.com` | `main`, so a commit reaches it when `main` is fast-forwarded (doc-6, Until staging exists) or a pull request merges into it | `api.lumeserve.com` |
 | Staging, once it exists | `console.staging.lumeserve.com` | The running milestone's integration branch, given that address as a Cloudflare branch domain | `api.staging.lumeserve.com` |
 
-`deployment.yml` runs on every push to `main` and shows it in GitHub as a deployment of the commit's
-release, in the environment `production`, linking to that release: in progress once the commit has its
-release, then succeeded or failed as Cloudflare Pages' build does, read from the "Cloudflare Pages"
-check it posts on the commit. The same commit carries its previews' checks too, so
-`scripts/record-deployment.sh` leaves out a success that names its branch and a failure that started
-before the push; a failed preview names none, so one that starts after the push and fails before
-production's build ends is taken for it. A commit with no release after five minutes fails the
-workflow and gets no deployment; a build that hasn't finished after thirty marks it as an error. Once
-a build retried in Cloudflare has finished, run the workflow again to correct the state, unless a
-newer version has been deployed since: the run would show the older one as the latest.
+`deployment.yml` runs on every push to `main` and shows it in GitHub as a deployment of the commit,
+in the environment `production`, linking to that commit: in progress at once, then succeeded or
+failed as Cloudflare Pages' build does, read from the "Cloudflare Pages" check it posts on the
+commit. The same commit carries its previews' checks too, so `scripts/record-deployment.sh` leaves
+out a success that names its branch and a failure that started before the push; a failed preview
+names none, so one that starts after the push and fails before production's build ends is taken for
+it. A build that hasn't finished after thirty minutes marks it as an error. Once a build retried in
+Cloudflare has finished, run the workflow again to correct the state, unless a newer commit has been
+deployed since: the run would show the older one as the latest.
 
 Staging's addresses are under Canja's domain so that the session cookie, `SameSite=Lax`, reaches the
 API. A pull request into the integration branch gets Cloudflare's own preview address, which shows
@@ -184,6 +166,4 @@ The dev server reaches a local API through a `/api` proxy on its own origin, to 
 `console.lumeserve.com`. `vite preview`, and so the end-to-end tests, use the same proxy. A deploy sets its
 own `VITE_API_URL`, which wins over `.env`.
 
-`.env` is committed and holds only `VITE_API_URL`. What is a developer's own, `PACKAGES_READ_TOKEN` for
-the end-to-end tests, goes in `.env.local`, which git ignores; `.env.local.example` lists it, empty.
-Vite loads `.env.local` too, but only `VITE_` variables reach the bundle, so the token never does.
+`.env` is committed and holds only `VITE_API_URL`.
