@@ -2,14 +2,14 @@ import { useId } from "react";
 import { type FieldError as Refusal, useController } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { LanguagesChange } from "@/features/account/model/account";
-import type { LumeFormState } from "@/platform/forms/use-lume-form";
+import type { CanjaFormState } from "@/platform/forms/use-canja-form";
 import { everyLanguage, type Language } from "@/platform/i18n/language";
 import { CheckboxOption } from "@/ui/checkbox";
 import { FieldDescription, FieldError, FieldLegend, FieldSet } from "@/ui/field";
 import { RadioGroup, RadioOption } from "@/ui/radio-group";
 
 type Props = {
-  form: LumeFormState<LanguagesChange>;
+  form: CanjaFormState<LanguagesChange>;
 };
 
 export function LanguagesField({ form }: Props) {

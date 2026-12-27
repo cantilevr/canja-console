@@ -16,13 +16,13 @@ import {
 import { render } from "@testing-library/react";
 import type { DefaultValues } from "react-hook-form";
 import { FormAlert } from "@/platform/errors/form-alert";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { FormActions } from "@/platform/forms/form-actions";
 import { FormatsField } from "@/platform/forms/formats-field";
-import { LumeForm } from "@/platform/forms/lume-form";
 import { TagsField } from "@/platform/forms/tags-field";
 import { TextField } from "@/platform/forms/text-field";
 import { TranslatedField } from "@/platform/forms/translated-field";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 
 export const ACCOUNT_ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 
@@ -63,7 +63,7 @@ type Props = {
 };
 
 function AddingForm({ onAdded, offers }: Props) {
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.AddWineBody,
     defaults: { ...empty, offers: offers ?? [] },
     action: { run: (values) => addWine(ACCOUNT_ID, values), pending: false },
@@ -71,7 +71,7 @@ function AddingForm({ onAdded, offers }: Props) {
   });
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       <TextField form={form} name="producer" label="Producer" />
       <TranslatedField form={form} name="name" label="Name" languages={["pt"]} />
       <TagsField
@@ -94,7 +94,7 @@ function AddingForm({ onAdded, offers }: Props) {
       )}
       <FormAlert failure={form.failure} />
       <FormActions form={form} cancel={<Link to={"/elsewhere" as never}>Cancel</Link>} />
-    </LumeForm>
+    </CanjaForm>
   );
 }
 

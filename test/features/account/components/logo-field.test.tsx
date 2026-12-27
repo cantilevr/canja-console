@@ -10,8 +10,8 @@ import { accessibilityViolations } from "@/platform/testing/accessibility";
 import { answer, api, API_URL, noAnswer, refuse } from "@/platform/testing/api";
 import { renderRoute } from "@/platform/testing/render-route";
 
-const STORAGE_URL = "http://storage.lume.test/pending/accounts/upload";
-const STORED_LOGO = "http://files.lume.test/accounts/logo.png";
+const STORAGE_URL = "http://storage.canja.test/pending/accounts/upload";
+const STORED_LOGO = "http://files.canja.test/accounts/logo.png";
 
 function aPng(bytes = 1024) {
   return new File([new Uint8Array(bytes)], "logo.png", { type: "image/png" });

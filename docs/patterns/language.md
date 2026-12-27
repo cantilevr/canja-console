@@ -5,7 +5,7 @@ which its content is written in, are its settings' (see `pages/languages.md`).
 
 | Moment | Language |
 |---|---|
-| Not signed in | Your choice on the sign-in page, kept in `localStorage` as `lume.language`; otherwise the first of the browser's languages, in its order, that's Portuguese or English, in any region; otherwise Portuguese |
+| Not signed in | Your choice on the sign-in page, kept in `localStorage` as `canja.language`; otherwise the first of the browser's languages, in its order, that's Portuguese or English, in any region; otherwise Portuguese |
 | Signed in | Your language, from `GET /identity/me`. It wins over the sign-in page's choice, and signing in doesn't change it. The connect page loads it too, and its languages under the card change it as your menu does |
 | You change it in your menu | The pages and the tab's title switch at once and Change my language is sent; its answer replaces you in the cache. If it fails, they switch back, with a toast |
 

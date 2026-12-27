@@ -3,9 +3,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderAddingForm } from "./adding-form";
-import { LumeForm } from "@/platform/forms/lume-form";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { TextField } from "@/platform/forms/text-field";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 
 type Props = {
   run: (values: { email: string }) => Promise<unknown>;
@@ -13,20 +13,20 @@ type Props = {
 };
 
 function EmailForm({ run, onSubmit }: Props) {
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.RequestSignInLinkBody,
     defaults: { email: "" },
     action: { run, pending: false },
   });
 
   return (
-    <LumeForm form={form} onSubmit={onSubmit}>
+    <CanjaForm form={form} onSubmit={onSubmit}>
       <TextField form={form} name="email" label="Email" />
-    </LumeForm>
+    </CanjaForm>
   );
 }
 
-describe("LumeForm", () => {
+describe("CanjaForm", () => {
   it("runs the action when you press Enter", async () => {
     // given
     const run = vi.fn(async () => undefined);

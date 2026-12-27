@@ -34,7 +34,7 @@ function recordSaves(accountId: string, answer: object) {
 }
 
 function acceptLogo(accountId: string, answer: object) {
-  const storage = "http://storage.lume.test/pending/upload";
+  const storage = "http://storage.canja.test/pending/upload";
   const sentVersions: unknown[] = [];
   api.use(
     http.post(`${API_URL}/accounts/${accountId}/logo/upload`, () =>

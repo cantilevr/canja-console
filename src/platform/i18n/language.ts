@@ -7,7 +7,7 @@ export type { Language };
 
 export const everyLanguage: Language[] = ["pt", "en"];
 
-const STORAGE_KEY = "lume.language";
+const STORAGE_KEY = "canja.language";
 
 const htmlLang: Record<Language, string> = { pt: "pt-PT", en: "en-GB" };
 

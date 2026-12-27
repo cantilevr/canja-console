@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import * as Sentry from "@sentry/react";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { reportBug, reportToSentry } from "@/platform/errors/sentry";
@@ -22,7 +22,7 @@ beforeEach(() => {
   sent = [];
 });
 
-async function report(error: LumeApiError) {
+async function report(error: CanjaApiError) {
   reportToSentry(error);
   await Sentry.flush();
 }
@@ -31,7 +31,7 @@ describe("reportToSentry", () => {
   it("sends an answer Console couldn't read, with its trace id", async () => {
     // when
     await report(
-      new LumeApiError({ status: 200, code: "client.api.unexpected", traceId: TRACE_ID }),
+      new CanjaApiError({ status: 200, code: "client.api.unexpected", traceId: TRACE_ID }),
     );
 
     // then
@@ -41,7 +41,7 @@ describe("reportToSentry", () => {
 
   it("sends a code only a bug in Console can cause", async () => {
     // when
-    await report(new LumeApiError({ status: 400, code: "request.malformed", traceId: TRACE_ID }));
+    await report(new CanjaApiError({ status: 400, code: "request.malformed", traceId: TRACE_ID }));
 
     // then
     expect(sent).toHaveLength(1);
@@ -53,7 +53,7 @@ describe("reportToSentry", () => {
 
     // when
     await report(
-      new LumeApiError({ status: 422, code: "request.invalid", fields, traceId: TRACE_ID }),
+      new CanjaApiError({ status: 422, code: "request.invalid", fields, traceId: TRACE_ID }),
     );
 
     // then
@@ -66,7 +66,7 @@ describe("reportToSentry", () => {
     ["no answer", null, "client.api.unreachable"],
   ])("never sends %s", async (_, status, code) => {
     // when
-    await report(new LumeApiError({ status, code, traceId: TRACE_ID }));
+    await report(new CanjaApiError({ status, code, traceId: TRACE_ID }));
 
     // then
     expect(sent).toEqual([]);

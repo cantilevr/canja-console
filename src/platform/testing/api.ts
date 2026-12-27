@@ -3,7 +3,7 @@ import { http, HttpResponse, type JsonBodyType } from "msw";
 import { setupServer } from "msw/node";
 import { onTestFinished } from "vitest";
 
-export const API_URL = "http://api.lume.test";
+export const API_URL = "http://api.canja.test";
 
 export const api = setupServer();
 
@@ -52,7 +52,7 @@ export function noAnswer(method: Method, path: string) {
 
 function problemHeaders(traceId: string | undefined): Record<string, string> {
   const headers = { "Content-Type": "application/problem+json" };
-  return traceId ? { ...headers, "Lume-Trace-Id": traceId } : headers;
+  return traceId ? { ...headers, "Canja-Trace-Id": traceId } : headers;
 }
 
 const unanswered: string[] = [];

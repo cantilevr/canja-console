@@ -1,12 +1,12 @@
-import type { LumeApiError } from "@cantilevr/canja-api-client";
+import type { CanjaApiError } from "@cantilevr/canja-api-client";
 import { causedByConsole } from "./caused-by-console";
 import { isUnreachable } from "@/platform/api/failures";
 import { hasSentence } from "@/platform/i18n/text-for";
 
-export function referenceOf(error: LumeApiError) {
+export function referenceOf(error: CanjaApiError) {
   return showsReference(error) ? error.traceId : null;
 }
 
-function showsReference(error: LumeApiError) {
+function showsReference(error: CanjaApiError) {
   return isUnreachable(error) || causedByConsole(error) || !hasSentence(error.code);
 }

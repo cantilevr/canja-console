@@ -11,9 +11,9 @@ import type { Account } from "@/features/account/model/account";
 import type { HomeModule } from "@/features/account/model/home-module";
 import { useAccess } from "@/platform/access/use-access";
 import { FormAlert } from "@/platform/errors/form-alert";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { FormActions } from "@/platform/forms/form-actions";
-import { LumeForm } from "@/platform/forms/lume-form";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 import { useDelayedPending } from "@/platform/loading/use-delayed-pending";
 import { ConfirmDialog } from "@/ui/confirm-dialog";
 import { DescriptionItem, DescriptionList } from "@/ui/description-list";
@@ -47,7 +47,7 @@ function AddressForm({ accountId }: Props) {
   const account = useAccount(accountId);
   const claim = useClaimAddress(accountId);
   const reload = useReloadAccount(accountId);
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: claimAddressSchema,
     defaults: addressOf(account),
     action: claim,
@@ -85,11 +85,11 @@ function AddressForm({ accountId }: Props) {
 
   return (
     <>
-      <LumeForm form={form} onSubmit={(event) => void askBeforeChanging(event)}>
+      <CanjaForm form={form} onSubmit={(event) => void askBeforeChanging(event)}>
         <AddressField form={form} hasAddress={saved !== null} />
         <FormAlert failure={form.failure} />
         <FormActions form={form} />
-      </LumeForm>
+      </CanjaForm>
       <ConfirmDialog
         isOpen={isAsking}
         title={t("changeAddressTitle")}

@@ -35,7 +35,7 @@ describe("useRemovePhoto", () => {
   it("sends the version in the cache, puts the answer in the cache, and loads the account's wines again, and gives it back as cellar's model", async () => {
     // given
     const accountId = crypto.randomUUID();
-    const wine = aWine({ photoUrl: "http://files.lume.test/photo.png", version: 3 });
+    const wine = aWine({ photoUrl: "http://files.canja.test/photo.png", version: 3 });
     const answered = { ...wine, photoUrl: null, version: 4 };
     const path = `/accounts/${accountId}/cellar/wines/${wine.id}`;
     const { result, queryClient } = await renderRemovePhoto(accountId, wine.id);

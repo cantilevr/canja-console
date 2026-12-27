@@ -1,8 +1,8 @@
-import { getGetMeQueryKey, LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError, getGetMeQueryKey } from "@cantilevr/canja-api-client";
 import type { QueryClient, QueryMeta } from "@tanstack/react-query";
 
 export function isSignedOut(error: unknown) {
-  return error instanceof LumeApiError && error.status === 401 && error.code === "auth.required";
+  return error instanceof CanjaApiError && error.status === 401 && error.code === "auth.required";
 }
 
 export function keepYouWhileOpen(queryClient: QueryClient) {

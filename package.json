@@ -1,5 +1,5 @@
 {
-  "name": "lume-console",
+  "name": "canja-console",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -21,7 +21,7 @@
     "node": "26.x"
   },
   "dependencies": {
-    "@cantilevr/canja-api-client": "0.0.1",
+    "@cantilevr/canja-api-client": "0.0.3",
     "@cantilevr/canja-tokens": "0.0.1",
     "@fontsource-variable/geist": "5.3.0",
     "@hookform/resolvers": "7.0.10",

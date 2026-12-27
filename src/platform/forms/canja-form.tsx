@@ -1,15 +1,15 @@
 import type { FieldValues } from "react-hook-form";
 import { LeaveGuard } from "./leave-guard";
-import type { LumeFormState } from "./use-lume-form";
+import type { CanjaFormState } from "./use-canja-form";
 import { Form } from "@/ui/form";
 
 type Props<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   onSubmit?: (event: React.SubmitEvent<HTMLFormElement>) => void;
   children: React.ReactNode;
 };
 
-export function LumeForm<Values extends FieldValues>({
+export function CanjaForm<Values extends FieldValues>({
   form,
   onSubmit = form.submit,
   children,

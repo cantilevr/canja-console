@@ -1,4 +1,4 @@
-import { getGetMeQueryKey, LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError, getGetMeQueryKey } from "@cantilevr/canja-api-client";
 import { QueryClient } from "@tanstack/react-query";
 import { aMe } from "@test/builders/identity";
 import { describe, expect, it, vi } from "vitest";
@@ -6,7 +6,7 @@ import { makeQueryClient } from "@/platform/api/query-client";
 import { endSessionOn401 } from "@/platform/api/session";
 
 function refusal(status: number, code: string) {
-  return new LumeApiError({ status, code, traceId: null });
+  return new CanjaApiError({ status, code, traceId: null });
 }
 
 function signedIn() {

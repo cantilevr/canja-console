@@ -1,12 +1,12 @@
 import type { FieldValues } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import type { LumeFormState } from "./use-lume-form";
+import type { CanjaFormState } from "./use-canja-form";
 import { useDelayedPending } from "@/platform/loading/use-delayed-pending";
 import { Button } from "@/ui/button";
 import { FieldActions } from "@/ui/field-actions";
 
 type Props<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   cancel?: React.ReactNode;
 };
 

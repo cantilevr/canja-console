@@ -8,7 +8,7 @@ import {
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { describedBy, FieldFrame } from "./field-frame";
-import type { LumeFormState } from "./use-lume-form";
+import type { CanjaFormState } from "./use-canja-form";
 import type { Language } from "@/platform/i18n/language";
 import { Input } from "@/ui/input";
 import { LanguageSwitch } from "@/ui/language-switch";
@@ -17,7 +17,7 @@ import { Textarea } from "@/ui/textarea";
 type Texts = Partial<Record<string, string>>;
 
 type Props<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   name: Path<Values>;
   label: string;
   languages: Language[];

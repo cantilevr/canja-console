@@ -1,11 +1,11 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { describe, expect, it } from "vitest";
 import { referenceOf } from "@/platform/errors/reference-of";
 
 const TRACE_ID = "4bf92f3577b34da6a3ce929d0e0e4736";
 
 function anError(status: number | null, code: string, trace: string | null = TRACE_ID) {
-  return new LumeApiError({ status, code, traceId: trace });
+  return new CanjaApiError({ status, code, traceId: trace });
 }
 
 describe("referenceOf", () => {

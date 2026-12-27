@@ -9,10 +9,10 @@ import { renderAddingForm, WINES_PATH as addingPath } from "./adding-form";
 import { ACCOUNT_ID, anAnswer, recordSaves, renderEditingForm } from "./editing-form";
 import { recordAdds as recordWines, renderWineForm, WINES_PATH } from "./wine-form";
 import { FormAlert } from "@/platform/errors/form-alert";
-import { LumeForm } from "@/platform/forms/lume-form";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { NumberField } from "@/platform/forms/number-field";
 import { TextField } from "@/platform/forms/text-field";
-import { type LinkFor, useLumeForm } from "@/platform/forms/use-lume-form";
+import { type LinkFor, useCanjaForm } from "@/platform/forms/use-canja-form";
 import { answer, answerOnRelease, api, API_URL, noAnswer, refuse } from "@/platform/testing/api";
 
 const TRACE_ID = "4bf92f3577b34da6a3ce929d0e0e4736";
@@ -23,7 +23,7 @@ type Props = {
 };
 
 function EmailForm({ unreachableText, linkFor }: Props) {
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.RequestSignInLinkBody,
     defaults: { email: "" },
     action: { run: (values) => requestSignInLink(values), pending: false },
@@ -32,12 +32,12 @@ function EmailForm({ unreachableText, linkFor }: Props) {
   });
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       <FormAlert failure={form.failure} />
       <TextField form={form} name="email" label="Email" />
       <button type="submit">Send</button>
       {form.methods.formState.isSubmitSuccessful && <p>Submitted</p>}
-    </LumeForm>
+    </CanjaForm>
   );
 }
 
@@ -62,7 +62,7 @@ async function sendEmail(email: string) {
   return user;
 }
 
-describe("useLumeForm", () => {
+describe("useCanjaForm", () => {
   it("shows a field refused before sending under it, and sends nothing", async () => {
     // given
     const sent = recordSentBodies();
@@ -330,7 +330,7 @@ describe("useLumeForm", () => {
   });
 });
 
-describe("useLumeForm, when it checks a field", () => {
+describe("useCanjaForm, when it checks a field", () => {
   it("shows no error while you type in a field already left, until you leave it again", async () => {
     // given
     const user = userEvent.setup();
@@ -422,7 +422,7 @@ describe("useLumeForm, when it checks a field", () => {
   });
 });
 
-describe("useLumeForm, editing what's saved", () => {
+describe("useCanjaForm, editing what's saved", () => {
   async function renderForm() {
     const user = userEvent.setup();
     renderEditingForm();
@@ -743,7 +743,7 @@ describe("useLumeForm, editing what's saved", () => {
   });
 });
 
-describe("useLumeForm, adding", () => {
+describe("useCanjaForm, adding", () => {
   function recordAdds() {
     const sent: AddWineRequest[] = [];
     const added = aWine();
@@ -976,7 +976,7 @@ describe("useLumeForm, adding", () => {
   });
 });
 
-describe("useLumeForm, with checks of its own", () => {
+describe("useCanjaForm, with checks of its own", () => {
   const producerChecks = (wine: AddWineRequest) =>
     wine.producer === "Niepoort"
       ? [{ field: "producer", code: "cellar.producer.too_long", params: { max: 3 } }]
@@ -1019,7 +1019,7 @@ describe("useLumeForm, with checks of its own", () => {
   });
 });
 
-describe("useLumeForm, a refusal inside a list", () => {
+describe("useCanjaForm, a refusal inside a list", () => {
   it("moves focus to the field the API's refusal names, not the list", async () => {
     // given
     const user = userEvent.setup();
@@ -1054,9 +1054,9 @@ describe("useLumeForm, a refusal inside a list", () => {
   });
 });
 
-describe("useLumeForm, holding while the page's own work runs", () => {
+describe("useCanjaForm, holding while the page's own work runs", () => {
   function HeldForm({ work }: { work: () => Promise<string> }) {
-    const form = useLumeForm({
+    const form = useCanjaForm({
       schema: schemas.RequestSignInLinkBody,
       defaults: { email: "" },
       action: { run: (values) => requestSignInLink(values), pending: false },
@@ -1072,14 +1072,14 @@ describe("useLumeForm, holding while the page's own work runs", () => {
     }
 
     return (
-      <LumeForm form={form}>
+      <CanjaForm form={form}>
         <TextField form={form} name="email" label="Email" />
         <button type="button" onClick={() => void check()}>
           Check
         </button>
         {form.isSaving && <p>Held</p>}
         {answered && <p>{answered}</p>}
-      </LumeForm>
+      </CanjaForm>
     );
   }
 

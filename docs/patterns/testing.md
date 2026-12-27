@@ -146,11 +146,11 @@ link:
 - A test that uploads an image uses `onePixelPng`, and one that uploads a PDF `onePagePdf` (`e2e/support/files.ts`).
 - The API's sign-in links point at the test's Console address, `https://localhost:4173/sign-in`;
   RustFS accepts uploads from it.
-- The API runs with `lume.web.cookie-domain` unset and `lume.web.allowed-origin` at the test's
+- The API runs with `canja.web.cookie-domain` unset and `canja.web.allowed-origin` at the test's
   Console address, so the cookie works through the proxy.
-- The API runs with `lume.oauth.issuer` at its published address, `http://localhost:8080`, and
-  `lume.oauth.connect-url` at the test's Console's `/connect`.
-- The API runs with `lume.email.sender` set to `smtp`, sending to Mailpit; its files settings point at
+- The API runs with `canja.oauth.issuer` at its published address, `http://localhost:8080`, and
+  `canja.oauth.connect-url` at the test's Console's `/connect`.
+- The API runs with `canja.email.sender` set to `smtp`, sending to Mailpit; its files settings point at
   RustFS; its admin key's hash is a fixed test key's, which `canja-cli` is given (see `canja-api`'s
   `docs/configuration.md`).
 - The API's image is `ghcr.io/cantilevr/canja-api:latest`, its newest release, pulled every time.
@@ -170,7 +170,7 @@ link:
   with (`RUSTFS_TLS_PATH`), and a PKCS12 truststore holding it, which the API's JVM is given through
   `JAVA_TOOL_OPTIONS`; the AWS CLI trusts it through `AWS_CA_BUNDLE`, and the browsers through
   Playwright's `ignoreHTTPSErrors`.
-- `e2e/files-setup.sh` creates the `lume-files` bucket, a CORS rule allowing the test's Console
+- `e2e/files-setup.sh` creates the `canja-files` bucket, a CORS rule allowing the test's Console
   address to `PUT` and `GET`, and public reads of its objects, as R2's public bucket. Postgres starts
   with `e2e/postgres-init.sql`, which creates the `lume` database, `lume_owner` and `lume_app`, and
   grants `lume_owner` `CREATE` on it, as production's grant Job does.

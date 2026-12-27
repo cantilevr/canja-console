@@ -35,7 +35,7 @@ describe("useRemoveSheet", () => {
   it("sends the version in the cache, puts the answer in the cache, and loads the account's wines again, and gives it back as cellar's model", async () => {
     // given
     const accountId = crypto.randomUUID();
-    const wine = aWine({ sheetUrl: "http://files.lume.test/sheet.png", version: 3 });
+    const wine = aWine({ sheetUrl: "http://files.canja.test/sheet.png", version: 3 });
     const answered = { ...wine, sheetUrl: null, version: 4 };
     const path = `/accounts/${accountId}/cellar/wines/${wine.id}`;
     const { result, queryClient } = await renderRemoveSheet(accountId, wine.id);

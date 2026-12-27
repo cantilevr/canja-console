@@ -61,7 +61,7 @@ export async function mcpStatusWith(page: Page, accessToken: string): Promise<nu
       params: {
         protocolVersion: "2025-06-18",
         capabilities: {},
-        clientInfo: { name: "lume-console-e2e", version: "1" },
+        clientInfo: { name: "canja-console-e2e", version: "1" },
       },
     },
   });

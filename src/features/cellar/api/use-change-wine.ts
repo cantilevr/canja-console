@@ -1,5 +1,5 @@
 import {
-  LumeApiError,
+  CanjaApiError,
   permissionOf,
   schemas,
   useChangeWine as useChangeWineMutation,
@@ -54,11 +54,11 @@ export function useChangeWine(accountId: string, wineId: string) {
   }
 
   function withMissingNamed(error: unknown) {
-    if (!(error instanceof LumeApiError) || error.code !== "cellar.wine.incomplete") return error;
+    if (!(error instanceof CanjaApiError) || error.code !== "cellar.wine.incomplete") return error;
     const missing = error.params.missing as string[];
     const fields = missingText(missing, t, i18n.resolvedLanguage as Language);
 
-    return new LumeApiError({
+    return new CanjaApiError({
       status: error.status,
       code: error.code,
       params: { ...error.params, fields },

@@ -36,7 +36,7 @@ describe("useChangeSheet", () => {
     // given
     const accountId = crypto.randomUUID();
     const wine = aWine({ version: 3 });
-    const answered = { ...wine, sheetUrl: "http://files.lume.test/sheet.png", version: 4 };
+    const answered = { ...wine, sheetUrl: "http://files.canja.test/sheet.png", version: 4 };
     const path = `/accounts/${accountId}/cellar/wines/${wine.id}`;
     const { result, queryClient } = await renderChangeSheet(accountId, wine.id);
     api.use(answer("get", `/accounts/${accountId}/cellar/wines`, aPageOf([wine])));

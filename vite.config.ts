@@ -33,7 +33,7 @@ export default defineConfig({
 
 function securityHeaders(): Plugin {
   return {
-    name: "lume-security-headers",
+    name: "canja-security-headers",
     apply: "build",
     generateBundle() {
       this.emitFile({

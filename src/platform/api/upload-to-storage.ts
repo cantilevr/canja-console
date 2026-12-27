@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 
 const UPLOAD_TIMEOUT_MS = 60_000;
 
@@ -21,7 +21,7 @@ async function put(url: string, file: File, timeoutMs: number) {
 }
 
 function noAnswer(cause: unknown) {
-  return new LumeApiError({
+  return new CanjaApiError({
     status: null,
     code: "client.api.unreachable",
     traceId: null,

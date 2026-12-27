@@ -1,8 +1,8 @@
 import {
   type AuthorizationResponse,
+  CanjaApiError,
   getAuthorization,
   getGetAuthorizationQueryKey,
-  LumeApiError,
   schemas,
 } from "@cantilevr/canja-api-client";
 import { type QueryClient, queryOptions, useSuspenseQuery } from "@tanstack/react-query";
@@ -50,5 +50,5 @@ const goneCodes: string[] = [
 ];
 
 export function isGoneAuthorization(error: unknown) {
-  return error instanceof LumeApiError && goneCodes.includes(error.code);
+  return error instanceof CanjaApiError && goneCodes.includes(error.code);
 }

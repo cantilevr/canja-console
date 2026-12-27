@@ -29,7 +29,7 @@ describe("useRemoveLogo", () => {
 
   it("sends the version, puts the answer in the cache, and marks your accounts stale, and gives it back as account's model", async () => {
     // given
-    const account = anAccount({ logoUrl: "http://files.lume.test/logo.png", version: 4 });
+    const account = anAccount({ logoUrl: "http://files.canja.test/logo.png", version: 4 });
     const removed = { ...account, logoUrl: null, version: 5 };
     const queries: string[] = [];
     api.use(

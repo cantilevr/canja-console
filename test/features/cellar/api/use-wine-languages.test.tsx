@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { anAccount } from "@test/builders/account";
 import { act, renderHook } from "@testing-library/react";
@@ -24,7 +24,7 @@ function renderLanguages(languages: Language[]) {
 }
 
 function languageUnused(language: Language) {
-  return new LumeApiError({
+  return new CanjaApiError({
     status: 422,
     code: "request.invalid",
     params: {},
@@ -49,7 +49,7 @@ describe("useWineLanguages", () => {
   it("leaves any other refusal as it is", async () => {
     // given
     const { result } = renderLanguages(["pt"]);
-    const other = new LumeApiError({
+    const other = new CanjaApiError({
       status: 409,
       code: "conflict.stale",
       params: {},

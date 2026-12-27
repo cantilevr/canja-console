@@ -59,7 +59,7 @@ flowchart TD
   in lands on `/connect?authorization=<id>` (see `pages/sign-in.md`). Nothing else carries where you
   were through it, and nothing is kept in storage for it.
 - The last account you opened is set whenever any page of an account opens, however you got there,
-  once the account has loaded. It's kept in `localStorage` as `lume.lastAccount`, per browser, as a
+  once the account has loaded. It's kept in `localStorage` as `canja.lastAccount`, per browser, as a
   convenience only (`features/account/storage/last-account.ts`), and cleared when you sign out.
 
 ## What a route makes sure of first

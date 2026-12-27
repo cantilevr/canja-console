@@ -4,12 +4,12 @@ import { TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Reference } from "./reference";
 import { referenceOf } from "./reference-of";
-import type { LumeApiError } from "@/platform/api/failures";
+import type { CanjaApiError } from "@/platform/api/failures";
 import { Button } from "@/ui/button";
 import { PageMessage } from "@/ui/page-message";
 
 type Props = {
-  error: LumeApiError;
+  error: CanjaApiError;
   fillsScreen?: boolean;
 };
 

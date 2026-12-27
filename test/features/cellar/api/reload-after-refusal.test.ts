@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { aPageOf } from "@test/builders/account";
 import { aWine } from "@test/builders/wine";
 import { describe, expect, it, vi } from "vitest";
@@ -9,7 +9,7 @@ import { makeQueryClient } from "@/platform/api/query-client";
 import { answer, api, refuse } from "@/platform/testing/api";
 
 function aRefusal(code: string) {
-  return new LumeApiError({ status: 409, code, params: {}, fields: [], traceId: null });
+  return new CanjaApiError({ status: 409, code, params: {}, fields: [], traceId: null });
 }
 
 async function loaded(accountId: string, wine = aWine()) {

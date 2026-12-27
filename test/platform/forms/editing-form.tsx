@@ -17,10 +17,10 @@ import { render } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { useState } from "react";
 import { FormAlert } from "@/platform/errors/form-alert";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { FormActions } from "@/platform/forms/form-actions";
-import { LumeForm } from "@/platform/forms/lume-form";
 import { TextField } from "@/platform/forms/text-field";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 import { api, API_URL } from "@/platform/testing/api";
 
 export const ACCOUNT_ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
@@ -38,7 +38,7 @@ type Props = {
 
 function EditingForm({ sends, inTurn }: Props) {
   const [isDone, setIsDone] = useState<boolean | null>(null);
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.ChangeAccountDetailsBody,
     defaults: starting,
     action: { run: (values) => changeAccountDetails(ACCOUNT_ID, values), pending: false, inTurn },
@@ -46,7 +46,7 @@ function EditingForm({ sends, inTurn }: Props) {
   });
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       <TextField form={form} name="name" label="Name" />
       <TextField form={form} name="whatsapp" label="WhatsApp" />
       <FormAlert failure={form.failure} />
@@ -64,7 +64,7 @@ function EditingForm({ sends, inTurn }: Props) {
       <button type="button" onClick={() => form.takeVersion(5, 9)}>
         Changed elsewhere on this page, from 5 to 9
       </button>
-    </LumeForm>
+    </CanjaForm>
   );
 
   async function submitFromOutside() {

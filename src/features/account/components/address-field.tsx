@@ -3,7 +3,7 @@ import { useController } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { AddressClaim } from "@/features/account/model/account";
 import { describedBy, FieldFrame } from "@/platform/forms/field-frame";
-import type { LumeFormState } from "@/platform/forms/use-lume-form";
+import type { CanjaFormState } from "@/platform/forms/use-canja-form";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/ui/input-group";
 
 export const ADDRESS_PREFIX = "cellar.lumeserve.com/";
@@ -13,7 +13,7 @@ export function sharedLinkOf(address: string) {
 }
 
 type Props = {
-  form: LumeFormState<AddressClaim>;
+  form: CanjaFormState<AddressClaim>;
   hasAddress: boolean;
 };
 

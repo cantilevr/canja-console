@@ -55,7 +55,7 @@ describe("the language in effect", () => {
 
   it("is the one you chose before, over the browser's", async () => {
     // given
-    localStorage.setItem("lume.language", "pt");
+    localStorage.setItem("canja.language", "pt");
     preferInBrowser(["en-GB"]);
 
     // when
@@ -73,7 +73,7 @@ describe("the language in effect", () => {
     await openConsole();
 
     // then
-    expect(localStorage.getItem("lume.language")).toBeNull();
+    expect(localStorage.getItem("canja.language")).toBeNull();
   });
 
   it("is kept for next time when it changes", async () => {
@@ -84,7 +84,7 @@ describe("the language in effect", () => {
     await changeLanguage("pt");
 
     // then
-    expect(localStorage.getItem("lume.language")).toBe("pt");
+    expect(localStorage.getItem("canja.language")).toBe("pt");
   });
 
   it("sets the page's language as pt-PT", async () => {

@@ -20,7 +20,7 @@ describe("an account's route", () => {
 
     // then
     await waitFor(() => expect(router.state.status).toBe("idle"));
-    expect(localStorage.getItem("lume.lastAccount")).toBe(account.id);
+    expect(localStorage.getItem("canja.lastAccount")).toBe(account.id);
   });
 
   it("shows the account once it loads, more than a second after the spinner shows", async () => {
@@ -57,7 +57,7 @@ describe("an account's route", () => {
 
     // then
     expect(await screen.findByRole("heading", { name: "No access to this account" })).toBeDefined();
-    expect(localStorage.getItem("lume.lastAccount")).toBeNull();
+    expect(localStorage.getItem("canja.lastAccount")).toBeNull();
   });
 
   it("shows No access to this account for an id that isn't one, without asking the API", async () => {
@@ -143,7 +143,7 @@ describe("an account's route", () => {
       expect(screen.queryByRole("heading", { name: "This account couldn't load" })).toBeNull(),
     );
     expect(router.state.location.pathname).toBe(`/accounts/${account.id}`);
-    expect(localStorage.getItem("lume.lastAccount")).toBe(account.id);
+    expect(localStorage.getItem("canja.lastAccount")).toBe(account.id);
   });
 
   it("sends you to /sign-in?ended when your session ends as the account reloads", async () => {

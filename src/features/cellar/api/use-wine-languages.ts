@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAccount } from "@/features/account";
@@ -33,8 +33,8 @@ export function useWineLanguages(accountId: string) {
     return withLanguageNamed(error);
   }
 
-  function withLanguageNamed(error: LumeApiError) {
-    return new LumeApiError({
+  function withLanguageNamed(error: CanjaApiError) {
+    return new CanjaApiError({
       status: error.status,
       code: error.code,
       params: error.params,
@@ -56,6 +56,6 @@ export function useWineLanguages(accountId: string) {
 
 const UNUSED = "listing.language.unused";
 
-function isLanguageUnused(error: unknown): error is LumeApiError {
-  return error instanceof LumeApiError && error.fields.some((refusal) => refusal.code === UNUSED);
+function isLanguageUnused(error: unknown): error is CanjaApiError {
+  return error instanceof CanjaApiError && error.fields.some((refusal) => refusal.code === UNUSED);
 }

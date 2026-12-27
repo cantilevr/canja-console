@@ -1,7 +1,7 @@
 import {
+  CanjaApiError,
   getGetMeQueryKey,
   getMe,
-  LumeApiError,
   type MeResponse,
 } from "@cantilevr/canja-api-client";
 import { type QueryClient, queryOptions, useSuspenseQuery } from "@tanstack/react-query";
@@ -32,7 +32,7 @@ export async function isSignedIn(queryClient: QueryClient) {
     await queryClient.query({ ...meQuery(), staleTime: "static" });
     return true;
   } catch (error) {
-    if (error instanceof LumeApiError) return false;
+    if (error instanceof CanjaApiError) return false;
     throw error;
   }
 }

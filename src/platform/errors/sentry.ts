@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import * as Sentry from "@sentry/react";
 import { causedByConsole } from "./caused-by-console";
 
@@ -18,7 +18,7 @@ export function setSentryUser(id: string | null) {
 }
 
 export function reportToSentry(error: unknown) {
-  if (!(error instanceof LumeApiError) || !causedByConsole(error)) return;
+  if (!(error instanceof CanjaApiError) || !causedByConsole(error)) return;
   Sentry.captureException(error, { tags: { trace_id: error.traceId ?? undefined } });
 }
 

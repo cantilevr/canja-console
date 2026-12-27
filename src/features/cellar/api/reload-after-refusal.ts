@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import type { QueryClient } from "@tanstack/react-query";
 import { reloadWineLists } from "./reload-wine-lists";
 import { isWineGone, wineQuery } from "./use-wine";
@@ -17,7 +17,7 @@ export async function reloadAfterRefusal(
 
 function isOutdated(error: unknown) {
   return (
-    error instanceof LumeApiError &&
+    error instanceof CanjaApiError &&
     (error.code === "conflict.stale" || error.code === "cellar.wine.incomplete")
   );
 }

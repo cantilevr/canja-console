@@ -1,14 +1,14 @@
 import { ServerCrash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { OutsideShellPage } from "@/features/account/components/outside-shell-page";
-import type { LumeApiError } from "@/platform/api/failures";
+import type { CanjaApiError } from "@/platform/api/failures";
 import { Reference } from "@/platform/errors/reference";
 import { referenceOf } from "@/platform/errors/reference-of";
 import { Button } from "@/ui/button";
 import { PageMessage } from "@/ui/page-message";
 
 type Props = {
-  error: LumeApiError;
+  error: CanjaApiError;
   onTryAgain: () => void;
 };
 

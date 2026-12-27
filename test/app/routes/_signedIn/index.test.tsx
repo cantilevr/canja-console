@@ -22,7 +22,7 @@ describe("/", () => {
     // given
     const adega = anAccount({ name: "Adega do Porto" });
     const casa = anAccount({ name: "Casa Ferreira" });
-    localStorage.setItem("lume.lastAccount", casa.id);
+    localStorage.setItem("canja.lastAccount", casa.id);
 
     // when
     const { router } = renderRoute("/", { as: aPerson({ accounts: [adega, casa] }) });
@@ -33,7 +33,7 @@ describe("/", () => {
 
   it("sends you to choose an account when you're no longer in the last one", async () => {
     // given
-    localStorage.setItem("lume.lastAccount", crypto.randomUUID());
+    localStorage.setItem("canja.lastAccount", crypto.randomUUID());
 
     // when
     const { router } = renderRoute("/", {

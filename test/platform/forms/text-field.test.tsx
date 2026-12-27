@@ -2,21 +2,21 @@ import { schemas } from "@cantilevr/canja-api-client";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { LumeForm } from "@/platform/forms/lume-form";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { TextField } from "@/platform/forms/text-field";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 
 function EmailField() {
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.RequestSignInLinkBody,
     defaults: { email: "" },
     action: { run: async () => undefined, pending: false },
   });
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       <TextField form={form} name="email" label="Email" description="Where the link goes." />
-    </LumeForm>
+    </CanjaForm>
   );
 }
 

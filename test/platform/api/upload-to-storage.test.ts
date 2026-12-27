@@ -1,10 +1,10 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it, vi } from "vitest";
 import { uploadToStorage } from "@/platform/api/upload-to-storage";
 import { api } from "@/platform/testing/api";
 
-const UPLOAD_URL = "http://storage.lume.test/pending/accounts/x?signature=y";
+const UPLOAD_URL = "http://storage.canja.test/pending/accounts/x?signature=y";
 
 describe("uploadToStorage", () => {
   it("puts the file at the URL, with its type", async () => {
@@ -41,7 +41,7 @@ describe("uploadToStorage", () => {
     const failure = uploadToStorage(UPLOAD_URL, new File(["x"], "logo.png", { type: "image/png" }));
 
     // then
-    await expect(failure).rejects.toBeInstanceOf(LumeApiError);
+    await expect(failure).rejects.toBeInstanceOf(CanjaApiError);
     await expect(failure).rejects.toMatchObject({
       status: null,
       code: "client.api.unreachable",

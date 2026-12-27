@@ -9,10 +9,10 @@ import { formattedWhatsapp } from "@/features/account/components/whatsapp";
 import type { Account } from "@/features/account/model/account";
 import { useAccess } from "@/platform/access/use-access";
 import { FormAlert } from "@/platform/errors/form-alert";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { FormActions } from "@/platform/forms/form-actions";
-import { LumeForm } from "@/platform/forms/lume-form";
 import { TextField } from "@/platform/forms/text-field";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 import { DescriptionItem, DescriptionList } from "@/ui/description-list";
 import { FormSkeleton } from "@/ui/form-skeleton";
 import { Page } from "@/ui/page";
@@ -57,7 +57,7 @@ function DetailsForm({ accountId }: Props) {
   const account = useAccount(accountId);
   const change = useChangeAccountDetails(accountId);
   const reload = useReloadAccount(accountId);
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: changeAccountDetailsSchema,
     defaults: detailsOf(account),
     action: change,
@@ -71,7 +71,7 @@ function DetailsForm({ accountId }: Props) {
         onChanged={(sent, changed) => form.takeVersion(sent, changed.version)}
       />
       <Separator />
-      <LumeForm form={form}>
+      <CanjaForm form={form}>
         <TextField form={form} name="name" label={t("name")} autoComplete="organization" />
         <TextField
           form={form}
@@ -84,7 +84,7 @@ function DetailsForm({ accountId }: Props) {
         />
         <FormAlert failure={form.failure} />
         <FormActions form={form} />
-      </LumeForm>
+      </CanjaForm>
     </>
   );
 }

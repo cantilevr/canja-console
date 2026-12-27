@@ -6,7 +6,7 @@ import { wineSavedNow } from "@/features/cellar/components/photo-field";
 import { linkToDuplicate, newFormat, WineForm } from "@/features/cellar/components/wine-form";
 import type { NewWine } from "@/features/cellar/model/wine";
 import { duplicateOffers } from "@/platform/forms/formats-field";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 import { Page } from "@/ui/page";
 import { PageHeader } from "@/ui/page-header";
 
@@ -29,7 +29,7 @@ export function AddWinePage({ accountId }: Props) {
   const { t } = useTranslation("cellar");
   const navigate = useNavigate();
   const add = useAddWine(accountId);
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: addWineSchema,
     defaults: newWine,
     action: add,

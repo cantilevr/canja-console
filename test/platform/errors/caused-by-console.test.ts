@@ -1,10 +1,10 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { describe, expect, it } from "vitest";
 import { causedByConsole } from "@/platform/errors/caused-by-console";
 
 function anError(code: string, fieldCodes: string[] = []) {
   const fields = fieldCodes.map((fieldCode) => ({ field: "email", code: fieldCode, params: {} }));
-  return new LumeApiError({ status: 422, code, fields, traceId: null });
+  return new CanjaApiError({ status: 422, code, fields, traceId: null });
 }
 
 describe("causedByConsole", () => {

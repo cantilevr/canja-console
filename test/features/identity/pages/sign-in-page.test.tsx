@@ -483,7 +483,7 @@ describe("the sign-in page", () => {
 
     // then
     expect(await screen.findByRole("heading", { name: "Entrar no lume" })).toBeDefined();
-    expect(localStorage.getItem("lume.language")).toBe("pt");
+    expect(localStorage.getItem("canja.language")).toBe("pt");
     await waitFor(() => expect(document.title).toBe("Entrar · lume"));
   });
 

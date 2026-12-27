@@ -32,7 +32,7 @@ export function useChangeAccountDetails(accountId: AccountId) {
 ```
 
 - An action's hook goes through `useAction`, and answers `{ run, permission, pending, error }`, the
-  shape `<Can>` and `useLumeForm` take.
+  shape `<Can>` and `useCanjaForm` take.
 - A query's hook reads with `useSuspenseQuery`, through `queryOptions` built from Orval's query key
   and function (Orval's own query options allow `skipToken`, which `useSuspenseQuery` refuses): `useMe()`,
   `useAccount()`, `useMyAccounts()`. The route has already loaded it, so it's never `undefined`.
@@ -94,7 +94,7 @@ sequenceDiagram
   S->>A: run(the changes)
   A->>API: PATCH /accounts/{id}, with an Idempotency-Key
   alt refused, or no answer
-    API-->>A: LumeApiError
+    API-->>A: CanjaApiError
     A-->>S: error, shown where it belongs (see errors.md)
   end
   API-->>A: the account, with its new version

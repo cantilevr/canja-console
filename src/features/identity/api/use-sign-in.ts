@@ -1,5 +1,5 @@
 import {
-  LumeApiError,
+  CanjaApiError,
   permissionOf,
   useSignIn as useSignInMutation,
 } from "@cantilevr/canja-api-client";
@@ -36,5 +36,5 @@ export function useSignIn() {
 }
 
 export function isDeadLink(error: unknown) {
-  return error instanceof LumeApiError && error.code === "identity.link.invalid";
+  return error instanceof CanjaApiError && error.code === "identity.link.invalid";
 }

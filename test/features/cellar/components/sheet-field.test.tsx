@@ -12,8 +12,8 @@ import { answer, answerOnRelease, api, API_URL, refuse } from "@/platform/testin
 import type { Person } from "@/platform/testing/render-route";
 import { renderRoute } from "@/platform/testing/render-route";
 
-const STORAGE_URL = "http://storage.lume.test/pending/accounts/sheet";
-const STORED_SHEET = "http://files.lume.test/accounts/cellar/sheet.pdf";
+const STORAGE_URL = "http://storage.canja.test/pending/accounts/sheet";
+const STORED_SHEET = "http://files.canja.test/accounts/cellar/sheet.pdf";
 
 const sheetPermissions: Permission[] = [
   "cellar:sheets:upload",
@@ -394,7 +394,7 @@ describe("SheetField", () => {
   it("reloads the wine and says so when removing finds it changed elsewhere", async () => {
     // given
     const { user, wine, path } = await openWine({ sheetUrl: STORED_SHEET });
-    const other = "http://files.lume.test/accounts/cellar/other.pdf";
+    const other = "http://files.canja.test/accounts/cellar/other.pdf";
     api.use(
       refuse("delete", `${path}/sheet`, 409, "conflict.stale"),
       answer("get", path, { ...wine, sheetUrl: other, version: 7 }),

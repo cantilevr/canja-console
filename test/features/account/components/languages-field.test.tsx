@@ -4,8 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { LanguagesField } from "@/features/account/components/languages-field";
 import type { LanguagesChange } from "@/features/account/model/account";
-import { LumeForm } from "@/platform/forms/lume-form";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { CanjaForm } from "@/platform/forms/canja-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 import type { Language } from "@/platform/i18n/language";
 
 type Props = {
@@ -14,17 +14,17 @@ type Props = {
 };
 
 function LanguagesForm({ languages, run = async () => undefined }: Props) {
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.ChangeLanguagesBody,
     defaults: { languages, version: 1 },
     action: { run, pending: false },
   });
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       <LanguagesField form={form} />
       <button type="submit">Save</button>
-    </LumeForm>
+    </CanjaForm>
   );
 }
 
