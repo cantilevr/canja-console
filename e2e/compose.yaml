@@ -61,7 +61,8 @@ services:
     entrypoint: ["sh", "/files-setup.sh"]
 
   api:
-    image: ghcr.io/cantilevr/lume-api:${LUME_API_VERSION:?run e2e/api-version.sh to set LUME_API_VERSION}
+    image: ghcr.io/cantilevr/canja-api:latest
+    pull_policy: always
     network_mode: service:files
     depends_on:
       postgres:
