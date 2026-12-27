@@ -10,7 +10,7 @@ describe("FileRow", () => {
       <FileRow
         icon={<svg data-testid="icon" />}
         name="Technical sheet"
-        href="http://files.lume.test/sheet.pdf"
+        href="http://files.canja.test/sheet.pdf"
         detail="PDF"
         actions={<button>Change</button>}
       />,
@@ -18,7 +18,7 @@ describe("FileRow", () => {
 
     // then
     const link = screen.getByRole("link", { name: "Technical sheet" });
-    expect(link.getAttribute("href")).toBe("http://files.lume.test/sheet.pdf");
+    expect(link.getAttribute("href")).toBe("http://files.canja.test/sheet.pdf");
     expect(link.getAttribute("target")).toBe("_blank");
     expect(link.getAttribute("rel")).toBe("noreferrer");
     expect(screen.getByText("PDF")).toBeDefined();

@@ -7,14 +7,14 @@ import type { SuggestField } from "@/features/cellar/model/suggestion";
 import type { NewWine, WineChange } from "@/features/cellar/model/wine";
 import { useAccess } from "@/platform/access/use-access";
 import { FormAlert } from "@/platform/errors/form-alert";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { ComboboxField } from "@/platform/forms/combobox-field";
 import { FormActions } from "@/platform/forms/form-actions";
 import { FormatsField, type Size } from "@/platform/forms/formats-field";
-import { LumeForm } from "@/platform/forms/lume-form";
 import { NumberField } from "@/platform/forms/number-field";
 import { TagsField } from "@/platform/forms/tags-field";
 import { TranslatedField } from "@/platform/forms/translated-field";
-import type { LinkFor, LumeFormState } from "@/platform/forms/use-lume-form";
+import type { CanjaFormState, LinkFor } from "@/platform/forms/use-canja-form";
 
 export const newFormat = { volumeMl: 750, units: 1 };
 
@@ -32,14 +32,14 @@ export function linkToDuplicate(accountId: string, text: string): LinkFor {
 
 type Props = {
   accountId: string;
-  form: LumeFormState<NewWine> | LumeFormState<WineChange>;
+  form: CanjaFormState<NewWine> | CanjaFormState<WineChange>;
   maxima: { grapes: number; formats: number };
   cancel?: React.ReactNode;
 };
 
 export function WineForm({ accountId, form: either, maxima, cancel }: Props) {
   // A change holds every field a new wine does; its version has no field.
-  const form = either as LumeFormState<NewWine>;
+  const form = either as CanjaFormState<NewWine>;
   const { t } = useTranslation("cellar");
   const { languages } = useAccount(accountId);
   const producer = useFieldSuggestions(accountId, "producer");
@@ -56,7 +56,7 @@ export function WineForm({ accountId, form: either, maxima, cancel }: Props) {
   ];
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       <ComboboxField form={form} name="producer" label={t("producer")} {...producer} />
       <TranslatedField form={form} name="name" label={t("name")} languages={languages} />
       <ComboboxField form={form} name="region" label={t("region")} {...region} />
@@ -119,7 +119,7 @@ export function WineForm({ accountId, form: either, maxima, cancel }: Props) {
       />
       <FormAlert failure={form.failure} />
       <FormActions form={form} cancel={cancel} />
-    </LumeForm>
+    </CanjaForm>
   );
 }
 

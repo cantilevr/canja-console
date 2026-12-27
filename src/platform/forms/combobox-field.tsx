@@ -1,11 +1,11 @@
 import { useId } from "react";
 import { type FieldValues, type Path, useController } from "react-hook-form";
 import { describedBy, FieldFrame } from "./field-frame";
-import type { LumeFormState } from "./use-lume-form";
+import type { CanjaFormState } from "./use-canja-form";
 import { Combobox } from "@/ui/combobox";
 
 type Props<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   name: Path<Values>;
   label: string;
   description?: string;

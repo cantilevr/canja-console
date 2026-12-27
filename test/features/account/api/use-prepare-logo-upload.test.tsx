@@ -37,7 +37,7 @@ describe("usePrepareLogoUpload", () => {
     const accountId = crypto.randomUUID();
     const sent: unknown[] = [];
     const upload = {
-      url: "http://storage.lume.test/x",
+      url: "http://storage.canja.test/x",
       key: "pending/x",
       expiresAt: "2026-12-06T10:10:00Z",
     };

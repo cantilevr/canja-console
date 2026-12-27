@@ -3,15 +3,15 @@ import { render } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { useState } from "react";
 import type { DefaultValues } from "react-hook-form";
-import { LumeForm } from "@/platform/forms/lume-form";
-import { type Checks, type LumeFormState, useLumeForm } from "@/platform/forms/use-lume-form";
+import { CanjaForm } from "@/platform/forms/canja-form";
+import { type CanjaFormState, type Checks, useCanjaForm } from "@/platform/forms/use-canja-form";
 import { api, API_URL } from "@/platform/testing/api";
 
 export const ACCOUNT_ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 
 export const WINES_PATH = `/accounts/${ACCOUNT_ID}/cellar/wines`;
 
-type Fields = (form: LumeFormState<AddWineRequest>) => React.ReactNode;
+type Fields = (form: CanjaFormState<AddWineRequest>) => React.ReactNode;
 
 type Props = {
   fields: Fields;
@@ -21,7 +21,7 @@ type Props = {
 };
 
 function WineForm({ fields, defaults = {}, isSaving = false, checks }: Props) {
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.AddWineBody,
     defaults: { grapes: [], offers: [], ...defaults },
     action: { run: (values) => addWine(ACCOUNT_ID, values), pending: isSaving },
@@ -29,13 +29,13 @@ function WineForm({ fields, defaults = {}, isSaving = false, checks }: Props) {
   });
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       {fields(form)}
       <button type="submit">Save</button>
       <button type="button" onClick={form.discard}>
         Discard
       </button>
-    </LumeForm>
+    </CanjaForm>
   );
 }
 

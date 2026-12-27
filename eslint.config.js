@@ -191,7 +191,7 @@ export default tseslint.config(
   },
   {
     files: ["src/**"],
-    plugins: { boundaries, lume: { rules: { "no-alias-within-folder": noAliasWithinFolder } } },
+    plugins: { boundaries, canja: { rules: { "no-alias-within-folder": noAliasWithinFolder } } },
     settings: {
       "import/resolver": { typescript: { project: "./tsconfig.app.json" } },
       "boundaries/elements": [
@@ -273,7 +273,7 @@ export default tseslint.config(
       ],
       "boundaries/no-unknown-dependencies": "error",
       "boundaries/no-unknown-files": "error",
-      "lume/no-alias-within-folder": "error",
+      "canja/no-alias-within-folder": "error",
       "no-restricted-imports": ["error", { patterns: [noParentImports, noClient] }],
       "no-restricted-syntax": [
         "error",
@@ -288,7 +288,7 @@ export default tseslint.config(
   },
   {
     files: ["src/ui/**"],
-    rules: { "lume/no-alias-within-folder": "off" },
+    rules: { "canja/no-alias-within-folder": "off" },
   },
   {
     files: clientUsers,

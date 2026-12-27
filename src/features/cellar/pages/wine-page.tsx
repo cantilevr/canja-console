@@ -29,7 +29,7 @@ import { isApiFailure } from "@/platform/api/failures";
 import { Reference } from "@/platform/errors/reference";
 import { referenceOf } from "@/platform/errors/reference-of";
 import { duplicateOffers } from "@/platform/forms/formats-field";
-import { type LumeFormState, useLumeForm } from "@/platform/forms/use-lume-form";
+import { type CanjaFormState, useCanjaForm } from "@/platform/forms/use-canja-form";
 import type { Language } from "@/platform/i18n/language";
 import { useDelayedPending } from "@/platform/loading/use-delayed-pending";
 import { Button } from "@/ui/button";
@@ -72,7 +72,7 @@ function WineEditor({ accountId, wine }: WineProps) {
   const { t } = useTranslation("cellar");
   const change = useChangeWine(accountId, wine.id);
   const reload = useReloadWine(accountId, wine.id);
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: changeWineSchema,
     defaults: valuesOf(wine),
     action: change,
@@ -122,7 +122,7 @@ function WineReader({ accountId, wine }: WineProps) {
 }
 
 type HeaderProps = WineProps & {
-  form?: LumeFormState<WineChange>;
+  form?: CanjaFormState<WineChange>;
 };
 
 function WineHeader({ accountId, wine, form }: HeaderProps) {

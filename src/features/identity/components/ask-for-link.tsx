@@ -11,9 +11,9 @@ import {
 import type { SignInLinkRequest } from "@/features/identity/model/sign-in-link";
 import { useFocusOnMount } from "@/platform/document/use-focus-on-mount";
 import { FormAlert } from "@/platform/errors/form-alert";
-import { LumeForm } from "@/platform/forms/lume-form";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { TextField } from "@/platform/forms/text-field";
-import { type LumeFormState, useLumeForm } from "@/platform/forms/use-lume-form";
+import { type CanjaFormState, useCanjaForm } from "@/platform/forms/use-canja-form";
 import { useDelayedPending } from "@/platform/loading/use-delayed-pending";
 import { Alert, AlertDescription } from "@/ui/alert";
 import { Button } from "@/ui/button";
@@ -39,7 +39,7 @@ export function AskForLink({
 }: Props) {
   const { t } = useTranslation("identity");
   const request = useRequestSignInLink();
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: signInLinkSchema,
     defaults: { email },
     action: { run: send, pending: request.pending },
@@ -61,7 +61,7 @@ export function AskForLink({
 
   return (
     <CardPage {...header} finePrint={<AcceptTerms />} smallPrint={<LanguageLinks />}>
-      <LumeForm form={form}>
+      <CanjaForm form={form}>
         <FormAlert failure={form.failure} />
         {isEnded && (
           <Alert>
@@ -82,12 +82,12 @@ export function AskForLink({
             {t("emailMe")}
           </Button>
         </Field>
-      </LumeForm>
+      </CanjaForm>
     </CardPage>
   );
 }
 
-function useFocusOnEmail(form: LumeFormState<SignInLinkRequest>, focusesEmail: boolean) {
+function useFocusOnEmail(form: CanjaFormState<SignInLinkRequest>, focusesEmail: boolean) {
   const { setFocus } = form.methods;
 
   useEffect(() => {

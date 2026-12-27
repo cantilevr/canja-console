@@ -52,7 +52,7 @@ function aServerError() {
     { type: "about:blank", status: 500, code: "server.error", params: {} },
     {
       status: 500,
-      headers: { "Content-Type": "application/problem+json", "Lume-Trace-Id": TRACE_ID },
+      headers: { "Content-Type": "application/problem+json", "Canja-Trace-Id": TRACE_ID },
     },
   );
 }

@@ -7,22 +7,22 @@ its fields.
 const account = useAccount(accountId)
 const change = useChangeAccountDetails(accountId)
 const reload = useReloadAccount(accountId)
-const form = useLumeForm({
+const form = useCanjaForm({
   schema: changeAccountDetailsSchema,
   defaults: detailsOf(account),
   action: change,
   edits: { valuesOf: detailsOf, loadLatest: async () => detailsOf(await reload()) },
 })
 
-<LumeForm form={form}>
+<CanjaForm form={form}>
   <TextField form={form} name="name" label={t('name')} />
   <TextField form={form} name="whatsapp" label={t('whatsapp')} description={t('whatsappHint')} />
   <FormAlert failure={form.failure} />
   <FormActions form={form} />
-</LumeForm>
+</CanjaForm>
 ```
 
-- `useLumeForm` is react-hook-form with the Zod schema Orval generates for the request. `LumeForm`,
+- `useCanjaForm` is react-hook-form with the Zod schema Orval generates for the request. `CanjaForm`,
   `TextField` and `FormActions` are built from shadcn's `Field`, `Input`, `Button` and `Alert`, as
   shadcn's forms guide shows.
 - Each kind of field gets its component as it's first needed: text, the logo with the details; with
@@ -107,7 +107,7 @@ const form = useLumeForm({
     or the API, it shows the language of its first error, in the account's order, so the refusal
     and its focus land in that language, as `#add-wine-refused-en` draws it; typing, leaving the
     field or switching never moves it on its own.
-- `useLumeForm`'s `action` is any `{ run, pending, inTurn? }`, which `useAction` answers. A form may
+- `useCanjaForm`'s `action` is any `{ run, pending, inTurn? }`, which `useAction` answers. A form may
   name its own sentence for no answer or a 5xx, `unreachableText`, as sign-in's "Couldn't send the
   link. Try again."; otherwise it's "Couldn't save...". `form.failure` is what `FormAlert` shows, and
   the page places it.
@@ -120,7 +120,7 @@ const form = useLumeForm({
 - A form that edits what's saved passes `edits`: `valuesOf`, the form's values from the action's
   answer, and `loadLatest`, the latest values from the API. It then sends a patch (unless it sends
   the whole), counts changes, shows Discard and "Saved", treats `conflict.stale` as below, and asks
-  before you leave (`LumeForm` draws `LeaveGuard`).
+  before you leave (`CanjaForm` draws `LeaveGuard`).
 - A form that adds, as Add a wine, passes `adds: { onAdded }`. It sends every field, counts changes
   from its defaults, so Save is off until something's typed, and asks before you leave. In place of
   Discard, `FormActions` shows the page's `cancel`, a link, which the leave guard asks before
@@ -131,7 +131,7 @@ const form = useLumeForm({
   action, as a wine's Save and publish. `form.focusFirstError()` moves focus to the first field
   showing an error, to the deepest field its path names, and resolves once it has: a dialog that held
   focus while the form saved gives it there as it closes.
-- `LumeForm`'s `onSubmit`, when a page gives one, takes Save and Enter in place of `form.submit`, so
+- `CanjaForm`'s `onSubmit`, when a page gives one, takes Save and Enter in place of `form.submit`, so
   the page can ask before saving: Languages asks "Remove English?" when a language is unticked, and
   calls `form.submit(event)` itself when there's nothing to ask; its dialog's confirm awaits
   `form.submit()`.
@@ -158,10 +158,10 @@ const form = useLumeForm({
   showing an error is checked again as you type, so the error changes, or goes once it's fixed; a
   field with no error shows none while you type in it. React-hook-form checks on leaving and on
   Save only (`mode: "onBlur"`, `reValidateMode: "onSubmit"`), so it doesn't check a whole list when
-  a row is added or removed, and `useLumeForm` checks a field showing an error again on each change.
+  a row is added or removed, and `useCanjaForm` checks a field showing an error again on each change.
   An error moves with its row, and the API's stays until its field changes, or the next Save.
 - The rules are the API's, from the spec, so Console writes none, except one the spec can't say,
-  such as two formats alike: `useLumeForm`'s `checks`, a function of the values, trimmed, gives
+  such as two formats alike: `useCanjaForm`'s `checks`, a function of the values, trimmed, gives
   refusals shaped as the API's, `{field, code, params}`, with the API's own code, and they show as
   the API's would. They run after the schema, and don't replace its refusal of the same field. A
   rule the spec could hold goes into the spec first, through a `canja-api` task. The code a broken rule gives

@@ -1,4 +1,4 @@
-const KEY = "lume.lastAccount";
+const KEY = "canja.lastAccount";
 
 export function lastAccount() {
   return localStorage.getItem(KEY);

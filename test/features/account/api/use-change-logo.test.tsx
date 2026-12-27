@@ -29,7 +29,7 @@ describe("useChangeLogo", () => {
   it("puts the answer in the cache, and marks your accounts stale, and gives it back as account's model", async () => {
     // given
     const account = anAccount({ version: 1 });
-    const changed = { ...account, logoUrl: "http://files.lume.test/logo.png", version: 2 };
+    const changed = { ...account, logoUrl: "http://files.canja.test/logo.png", version: 2 };
     api.use(answer("put", `/accounts/${account.id}/logo`, changed));
     const { result, queryClient } = renderChange(account.id);
     queryClient.setQueryData(getGetAccountQueryKey(account.id), account);

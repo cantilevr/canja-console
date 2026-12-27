@@ -6,12 +6,12 @@ import {
 } from "@/features/account/storage/last-account";
 
 describe("the last account", () => {
-  it("is kept in this browser, as lume.lastAccount", () => {
+  it("is kept in this browser, as canja.lastAccount", () => {
     // when
     rememberLastAccount("6f1c2a54-0e7b-4d8c-9a3e-1b2c3d4e5f60");
 
     // then
-    expect(localStorage.getItem("lume.lastAccount")).toBe("6f1c2a54-0e7b-4d8c-9a3e-1b2c3d4e5f60");
+    expect(localStorage.getItem("canja.lastAccount")).toBe("6f1c2a54-0e7b-4d8c-9a3e-1b2c3d4e5f60");
     expect(lastAccount()).toBe("6f1c2a54-0e7b-4d8c-9a3e-1b2c3d4e5f60");
   });
 

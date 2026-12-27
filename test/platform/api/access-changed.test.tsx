@@ -1,9 +1,9 @@
 import {
   type AccountResponse,
+  CanjaApiError,
   changeMe,
   getGetAccountQueryKey,
   getGetMeQueryKey,
-  LumeApiError,
 } from "@cantilevr/canja-api-client";
 import { QueryClient } from "@tanstack/react-query";
 import { anAccount } from "@test/builders/account";
@@ -16,7 +16,7 @@ import { api, API_URL, refuse } from "@/platform/testing/api";
 import { renderRoute } from "@/platform/testing/render-route";
 
 function refusal(status: number, code: string) {
-  return new LumeApiError({ status, code, traceId: null });
+  return new CanjaApiError({ status, code, traceId: null });
 }
 
 function withAccounts(...accounts: AccountResponse[]) {

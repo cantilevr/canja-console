@@ -1,7 +1,7 @@
 import {
+  CanjaApiError,
   getGetWineQueryKey,
   getWine,
-  LumeApiError,
   schemas,
   type WineResponse,
 } from "@cantilevr/canja-api-client";
@@ -95,5 +95,5 @@ export function useReloadWine(accountId: string, wineId: string) {
 }
 
 export function isWineGone(error: unknown) {
-  return error instanceof LumeApiError && error.code === "cellar.wine.not_found";
+  return error instanceof CanjaApiError && error.code === "cellar.wine.not_found";
 }

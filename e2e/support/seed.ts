@@ -8,7 +8,7 @@ const run = promisify(execFile);
 export type Owner = { email: string; accountId: string };
 
 export function aFreshEmail(): string {
-  return `owner-${randomUUID()}@lume.test`;
+  return `owner-${randomUUID()}@canja.test`;
 }
 
 export async function inviteOwner(email = aFreshEmail()): Promise<Owner> {
@@ -16,7 +16,7 @@ export async function inviteOwner(email = aFreshEmail()): Promise<Owner> {
     "pnpm",
     [
       "exec",
-      "lume",
+      "canja",
       "invite",
       "--json",
       "--email",
@@ -30,7 +30,7 @@ export async function inviteOwner(email = aFreshEmail()): Promise<Owner> {
       "--products",
       "cellar,menu",
     ],
-    { env: { ...process.env, LUME_API_URL: API_URL, LUME_API_KEY: ADMIN_KEY } },
+    { env: { ...process.env, CANJA_API_URL: API_URL, CANJA_API_KEY: ADMIN_KEY } },
   );
 
   const { account } = JSON.parse(stdout) as { account: string };

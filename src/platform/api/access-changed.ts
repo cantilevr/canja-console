@@ -1,11 +1,11 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import type { QueryClient, QueryMeta } from "@tanstack/react-query";
 
 type Meta = { meta?: QueryMeta };
 
 export function isAccessChanged(error: unknown) {
   return (
-    error instanceof LumeApiError &&
+    error instanceof CanjaApiError &&
     error.status === 403 &&
     (error.code === "access.denied" || error.code === "product.off")
   );

@@ -55,7 +55,7 @@ describe("No access to this account", () => {
     // given
     const user = userEvent.setup();
     const left = anAccount({ name: "Adega do Porto" });
-    localStorage.setItem("lume.lastAccount", left.id);
+    localStorage.setItem("canja.lastAccount", left.id);
     const { router } = renderRoute("/", {
       as: aPerson({ accounts: [left, anAccount({ name: "Casa Ferreira" })] }),
     });
@@ -69,6 +69,6 @@ describe("No access to this account", () => {
 
     // then
     await waitFor(() => expect(router.state.location.pathname).toBe("/accounts"));
-    expect(localStorage.getItem("lume.lastAccount")).toBeNull();
+    expect(localStorage.getItem("canja.lastAccount")).toBeNull();
   });
 });

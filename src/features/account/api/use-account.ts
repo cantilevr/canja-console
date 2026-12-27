@@ -1,7 +1,7 @@
 import {
   type AccountResponse,
+  CanjaApiError,
   getListMyAccountsQueryKey,
-  LumeApiError,
   schemas,
 } from "@cantilevr/canja-api-client";
 import { type QueryClient, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -54,6 +54,6 @@ function forgetAccountsYouLeft(queryClient: QueryClient) {
 
 export function isNoAccessToAccount(error: unknown) {
   if (error instanceof NotAnAccountId) return true;
-  if (!(error instanceof LumeApiError)) return false;
+  if (!(error instanceof CanjaApiError)) return false;
   return error.status === 403 || error.code === "account.account.not_found";
 }

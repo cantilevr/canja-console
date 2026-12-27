@@ -11,9 +11,9 @@ import type { Account } from "@/features/account/model/account";
 import type { HomeModule, NamedOnlyIn } from "@/features/account/model/home-module";
 import { useAccess } from "@/platform/access/use-access";
 import { FormAlert } from "@/platform/errors/form-alert";
+import { CanjaForm } from "@/platform/forms/canja-form";
 import { FormActions } from "@/platform/forms/form-actions";
-import { LumeForm } from "@/platform/forms/lume-form";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 import type { Language } from "@/platform/i18n/language";
 import { useDelayedPending } from "@/platform/loading/use-delayed-pending";
 import { ConfirmDialog } from "@/ui/confirm-dialog";
@@ -56,7 +56,7 @@ function LanguagesForm({ accountId, modules }: Props) {
   const account = useAccount(accountId);
   const change = useChangeLanguages(accountId);
   const reload = useReloadAccount(accountId);
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: changeLanguagesSchema,
     defaults: languagesOf(account),
     action: change,
@@ -107,11 +107,11 @@ function LanguagesForm({ accountId, modules }: Props) {
 
   return (
     <>
-      <LumeForm form={form} onSubmit={(event) => void askBeforeRemoving(event)}>
+      <CanjaForm form={form} onSubmit={(event) => void askBeforeRemoving(event)}>
         <LanguagesField form={form} />
         <FormAlert failure={form.failure} />
         <FormActions form={form} />
-      </LumeForm>
+      </CanjaForm>
       <ConfirmDialog
         isOpen={isAsking}
         title={t("removeLanguageTitle", { language })}

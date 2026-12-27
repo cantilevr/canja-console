@@ -11,8 +11,8 @@ import { answer, api, API_URL, refuse } from "@/platform/testing/api";
 import type { Person } from "@/platform/testing/render-route";
 import { renderRoute } from "@/platform/testing/render-route";
 
-const STORAGE_URL = "http://storage.lume.test/pending/accounts/photo";
-const STORED_PHOTO = "http://files.lume.test/accounts/listing/photo.png";
+const STORAGE_URL = "http://storage.canja.test/pending/accounts/photo";
+const STORED_PHOTO = "http://files.canja.test/accounts/listing/photo.png";
 
 function aPng(bytes = 1024) {
   return new File([new Uint8Array(bytes)], "photo.png", { type: "image/png" });
@@ -382,7 +382,7 @@ describe("PhotoField", () => {
   it("reloads the wine and says so when removing finds it changed elsewhere", async () => {
     // given
     const { user, wine, path } = await openWine({ photoUrl: STORED_PHOTO });
-    const other = "http://files.lume.test/accounts/listing/other.png";
+    const other = "http://files.canja.test/accounts/listing/other.png";
     api.use(
       refuse("delete", `${path}/photo`, 409, "conflict.stale"),
       answer("get", path, { ...wine, photoUrl: other, version: 7 }),

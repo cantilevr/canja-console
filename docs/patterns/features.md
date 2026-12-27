@@ -25,7 +25,7 @@ src/
                             inTurn: work on one key that waits for the work before it
     access/                 account-query.ts, held.ts, use-access.ts, can.tsx, use-action.ts, needs.ts, no-access-page.tsx,
                             product-off-page.tsx
-    forms/                  useLumeForm, LumeForm, FieldFrame, TextField, ComboboxField, NumberField, MoneyField,
+    forms/                  useCanjaForm, CanjaForm, FieldFrame, TextField, ComboboxField, NumberField, MoneyField,
                             TagsField, TranslatedField, FormatsField, FormActions, useSavedFor
     i18n/                   i18next's setup, the platform namespace, textFor, formattedMoney, formattedNumber,
                             formattedPercent, formattedDate and formattedDateTime,
@@ -127,7 +127,7 @@ features/account/
     languages-field.tsx     the languages' boxes and, with two, the main language
     whatsapp.ts             formattedWhatsapp, for the home's summary and the details
   storage/                  what it keeps in this browser
-    last-account.ts         the last account you opened, as lume.lastAccount
+    last-account.ts         the last account you opened, as canja.lastAccount
   messages/                 its words, which app/i18n.ts gathers (see language.md)
     pt.ts
     en.ts

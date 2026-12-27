@@ -121,7 +121,7 @@ describe("Choose an account", () => {
     // given
     let signedOut = false;
     const user = userEvent.setup();
-    localStorage.setItem("lume.lastAccount", "gone");
+    localStorage.setItem("canja.lastAccount", "gone");
     const { router } = renderRoute("/accounts", { as: aPerson({ accounts: [casa(), adega()] }) });
     await screen.findByRole("heading", { level: 1, name: "Choose an account" });
     api.use(
@@ -138,6 +138,6 @@ describe("Choose an account", () => {
     // then
     await waitFor(() => expect(router.state.location.href).toBe("/sign-in"));
     expect(signedOut).toBe(true);
-    expect(localStorage.getItem("lume.lastAccount")).toBeNull();
+    expect(localStorage.getItem("canja.lastAccount")).toBeNull();
   });
 });

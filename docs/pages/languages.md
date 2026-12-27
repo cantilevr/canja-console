@@ -27,7 +27,7 @@ Made of `Page`, `PageHeader`, and the form, with `LanguagesField` (`ui/`'s `Chec
 - It sends the languages with the main one first, and the account's version. The answer is the
   account, which replaces it in the cache; a stale version shows the form's stale alert.
 - **Removing a language asks first,** on Save: "Remove English?", "Texts in English are kept, hidden.
-  Adding English back shows them again.", with Remove and Cancel. The page asks through `LumeForm`'s
+  Adding English back shows them again.", with Remove and Cancel. The page asks through `CanjaForm`'s
   `onSubmit` (see `forms.md`), when a language the account has isn't ticked; Remove saves, waiting
   in the dialog, and Cancel sends nothing and keeps what's ticked. Once saved, focus isn't moved:
   Save, which had it, is disabled with nothing left to save.

@@ -4,8 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { AddressField } from "@/features/account/components/address-field";
 import type { AddressClaim } from "@/features/account/model/account";
-import { LumeForm } from "@/platform/forms/lume-form";
-import { useLumeForm } from "@/platform/forms/use-lume-form";
+import { CanjaForm } from "@/platform/forms/canja-form";
+import { useCanjaForm } from "@/platform/forms/use-canja-form";
 
 type Props = {
   address?: string;
@@ -14,17 +14,17 @@ type Props = {
 };
 
 function AddressForm({ address = "", hasAddress = false, run = async () => undefined }: Props) {
-  const form = useLumeForm({
+  const form = useCanjaForm({
     schema: schemas.ClaimAddressBody,
     defaults: { address },
     action: { run, pending: false },
   });
 
   return (
-    <LumeForm form={form}>
+    <CanjaForm form={form}>
       <AddressField form={form} hasAddress={hasAddress} />
       <button type="submit">Save</button>
-    </LumeForm>
+    </CanjaForm>
   );
 }
 

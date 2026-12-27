@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@cantilevr/canja-api-client':
-        specifier: 0.0.1
-        version: 0.0.1(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
+        specifier: 0.0.3
+        version: 0.0.3(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
       '@cantilevr/canja-tokens':
         specifier: 0.0.1
         version: 0.0.1
@@ -262,8 +262,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@cantilevr/canja-cli':
-        specifier: 0.0.1
-        version: 0.0.1(@types/node@26.6.12)
+        specifier: 0.0.2
+        version: 0.0.2(@types/node@26.6.12)
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -508,19 +508,19 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cantilevr/canja-api-admin-client@0.0.1':
-    resolution: {integrity: sha512-fXQbG7oNQV39pxagQ8vGysK1OKv3t8WEEITofX478yK7jFhIgJXg51jjfHLGdU1ZdQaj8yjhyut9+qI3Azz8Ng==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-admin-client/0.0.1/3e14687b259117842f2b7d4c8d803933d30eca9c}
+  '@cantilevr/canja-api-admin-client@0.0.3':
+    resolution: {integrity: sha512-DVeTRWl/fPt3tS9wAvOt8vuxO5+5+Ou4upxhISG2JowECKX5bPu7xX7pRhH0kYozGWJonPeawXJe4w18GXuENA==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-admin-client/0.0.3/c33f5d63d36522eaf0a1c61b1e1aabfd57a6e39f}
     peerDependencies:
       zod: ^4.6.7
 
-  '@cantilevr/canja-api-client@0.0.1':
-    resolution: {integrity: sha512-a3j/o3kTJrDPma9UYSkbpMP26yUKK1MYBx58qXnywf6gYuRoqJIMTeo0yhAKZXSeugzaPrTObtgjsc1TS2YdAg==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-client/0.0.1/80a035c6246bfd7390d67f95ad2d84258e4b53fe}
+  '@cantilevr/canja-api-client@0.0.3':
+    resolution: {integrity: sha512-MAcF4djfED5XIzkliTemLbNu5M/qq7Mn3IoRiUmj9ygx+23nV6+QVZB4d9kuACFDZKLrhAwW3D2772TgbrWgcQ==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-api-client/0.0.3/37907c00c442c508f4c8ffed9d819a481f955311}
     peerDependencies:
       '@tanstack/react-query': ^5.108.4
       zod: ^4.6.7
 
-  '@cantilevr/canja-cli@0.0.1':
-    resolution: {integrity: sha512-kkMNDqz6WGgjU0OkLL4Ox12UTgkLRLW1zrPeI95L0raHYLr/Eyhyr6zLWnBQ/60eqRTaL+BjqkT7vbsVRiohIA==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-cli/0.0.1/60237edc68a80e8648cd3b1866fd2fa97837675a}
+  '@cantilevr/canja-cli@0.0.2':
+    resolution: {integrity: sha512-3fq6T+kQeMEQDEZjmf4ljOxQuHB6yRVR8C196nm0h+OQE/SpCdHEvSr6FtO1n8VpsrT3cRGcue+K+C90SYYJaQ==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-cli/0.0.2/3a232733dc3ef2340ae879330090eea621475700}
     engines: {node: 26.x}
     hasBin: true
 
@@ -4826,20 +4826,20 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cantilevr/canja-api-admin-client@0.0.1(zod@4.6.7)':
+  '@cantilevr/canja-api-admin-client@0.0.3(zod@4.6.7)':
     dependencies:
       uuid: 14.0.3
       zod: 4.6.7
 
-  '@cantilevr/canja-api-client@0.0.1(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
+  '@cantilevr/canja-api-client@0.0.3(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@tanstack/react-query': 5.108.4(@types/react@19.3.3)(react@19.3.1)
       uuid: 14.0.3
       zod: 4.6.7
 
-  '@cantilevr/canja-cli@0.0.1(@types/node@26.6.12)':
+  '@cantilevr/canja-cli@0.0.2(@types/node@26.6.12)':
     dependencies:
-      '@cantilevr/canja-api-admin-client': 0.0.1(zod@4.6.7)
+      '@cantilevr/canja-api-admin-client': 0.0.3(zod@4.6.7)
       '@inquirer/prompts': 8.8.1(@types/node@26.6.12)
       '@oclif/core': 5.1.12
       zod: 4.6.7

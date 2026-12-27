@@ -14,7 +14,7 @@ import {
 import { describedBy, FieldFrame } from "./field-frame";
 import { MoneyField } from "./money-field";
 import { NumberField } from "./number-field";
-import type { CheckRefusal, LumeFormState } from "./use-lume-form";
+import type { CanjaFormState, CheckRefusal } from "./use-canja-form";
 import { FieldDescription, FieldError, FieldLegend, FieldSet } from "@/ui/field";
 import { RepeatedRow, RepeatedRowField, RepeatedRows } from "@/ui/repeated-rows";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/select";
@@ -41,7 +41,7 @@ export type FormatsText = {
 };
 
 type Props<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   name: ArrayPath<Values>;
   sizes: Size[];
   max: number;
@@ -130,7 +130,7 @@ export function FormatsField<Values extends FieldValues>({
 }
 
 type RowProps<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   path: string;
   sizes: Size[];
   text: FormatsText;
@@ -288,7 +288,7 @@ function RowSize<Values extends FieldValues>({
   path,
   triggerRef,
   ...size
-}: SizeProps & { form: LumeFormState<Values>; path: string }) {
+}: SizeProps & { form: CanjaFormState<Values>; path: string }) {
   // A field of its own, so the size's refusal shows under it and takes focus.
   const { field, fieldState } = useController({
     control: form.methods.control,
@@ -317,7 +317,7 @@ function RowSize<Values extends FieldValues>({
   );
 }
 
-function startOther<Values extends FieldValues>(form: LumeFormState<Values>, path: string) {
+function startOther<Values extends FieldValues>(form: CanjaFormState<Values>, path: string) {
   for (const name of [`${path}.volumeMl`, `${path}.units`]) {
     form.methods.resetField(name as Path<Values>, {
       defaultValue: null as PathValue<Values, Path<Values>>,
@@ -336,7 +336,7 @@ function hasSize(offer: Offer) {
 }
 
 function setValue<Values extends FieldValues>(
-  form: LumeFormState<Values>,
+  form: CanjaFormState<Values>,
   path: string,
   value: number,
 ) {
@@ -363,7 +363,7 @@ function isAlike(one: Offer, other: Offer) {
 }
 
 function useDuplicatesGoOnceFixed<Values extends FieldValues>(
-  form: LumeFormState<Values>,
+  form: CanjaFormState<Values>,
   name: string,
 ) {
   const { methods } = form;

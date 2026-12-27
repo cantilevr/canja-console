@@ -14,7 +14,7 @@ export function NotFoundPage() {
       description={t("notFoundBody")}
       action={
         <Button variant="outline" asChild>
-          <Link to="/">{t("goToLume")}</Link>
+          <Link to="/">{t("goToCanja")}</Link>
         </Button>
       }
     />

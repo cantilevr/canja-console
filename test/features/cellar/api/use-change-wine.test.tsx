@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
   createMemoryHistory,
@@ -102,8 +102,8 @@ describe("useChangeWine", () => {
     const refusal = await act(() => result.current.run(change).catch((error: unknown) => error));
 
     // then
-    expect(refusal).toBeInstanceOf(LumeApiError);
-    expect((refusal as LumeApiError).params).toEqual({
+    expect(refusal).toBeInstanceOf(CanjaApiError);
+    expect((refusal as CanjaApiError).params).toEqual({
       missing: ["producer", "offers"],
       fields: "the producer and a format",
     });

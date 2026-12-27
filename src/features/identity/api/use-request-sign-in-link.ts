@@ -1,5 +1,5 @@
 import {
-  LumeApiError,
+  CanjaApiError,
   permissionOf,
   schemas,
   useRequestSignInLink as useRequestSignInLinkMutation,
@@ -30,11 +30,11 @@ export function useRequestSignInLink() {
   return { ...action, run };
 }
 
-function isTooSoon(error: unknown): error is LumeApiError {
-  return error instanceof LumeApiError && error.code === "identity.link.too_soon";
+function isTooSoon(error: unknown): error is CanjaApiError {
+  return error instanceof CanjaApiError && error.code === "identity.link.too_soon";
 }
 
-function retryAfterOf(error: LumeApiError) {
+function retryAfterOf(error: CanjaApiError) {
   const { retryAfter } = error.params;
   return typeof retryAfter === "number" ? retryAfter : SECONDS_BETWEEN_LINKS;
 }

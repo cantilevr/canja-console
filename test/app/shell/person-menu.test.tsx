@@ -186,7 +186,7 @@ describe("Your menu", () => {
     // then
     expect(await screen.findByText("Couldn't change the language. Try again.")).toBeDefined();
     expect(screen.getAllByRole("link", { name: "Home" })).not.toEqual([]);
-    expect(localStorage.getItem("lume.language")).toBe("en");
+    expect(localStorage.getItem("canja.language")).toBe("en");
   });
 
   it("signs you out, back to /sign-in, forgetting the cache and the last account", async () => {
@@ -200,7 +200,7 @@ describe("Your menu", () => {
       }),
       refuse("get", "/identity/me", 401, "auth.required"),
     );
-    await waitFor(() => expect(localStorage.getItem("lume.lastAccount")).not.toBeNull());
+    await waitFor(() => expect(localStorage.getItem("canja.lastAccount")).not.toBeNull());
 
     // when
     await signOut();
@@ -209,8 +209,8 @@ describe("Your menu", () => {
     await waitFor(() => expect(router.state.location.href).toBe("/sign-in"));
     expect(signedOut).toBe(true);
     expect(queryClient.getQueryData(getGetMeQueryKey())).toBeUndefined();
-    expect(localStorage.getItem("lume.lastAccount")).toBeNull();
-    expect(localStorage.getItem("lume.language")).toBe("en");
+    expect(localStorage.getItem("canja.lastAccount")).toBeNull();
+    expect(localStorage.getItem("canja.language")).toBe("en");
   });
 
   it("still signs you out, with no message, when signing out answers 401", async () => {
@@ -243,7 +243,7 @@ describe("Your menu", () => {
     // then
     expect(await screen.findByText("Couldn't sign you out. Try again.")).toBeDefined();
     expect(router.state.location.pathname).toBe(`/accounts/${account.id}`);
-    expect(localStorage.getItem("lume.lastAccount")).toBe(account.id);
+    expect(localStorage.getItem("canja.lastAccount")).toBe(account.id);
   });
 
   it.each([

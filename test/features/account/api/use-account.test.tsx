@@ -25,7 +25,7 @@ describe("useAccount", () => {
     const account = anAccount({
       name: "Casa Ferreira",
       address: "casa-ferreira",
-      logoUrl: "http://files.lume.test/logo.png",
+      logoUrl: "http://files.canja.test/logo.png",
       whatsapp: "+351912345678",
       languages: ["pt", "en"],
       products: ["cellar"],
@@ -43,7 +43,7 @@ describe("useAccount", () => {
         id: account.id,
         name: "Casa Ferreira",
         address: "casa-ferreira",
-        logoUrl: "http://files.lume.test/logo.png",
+        logoUrl: "http://files.canja.test/logo.png",
         whatsapp: "+351912345678",
         languages: ["pt", "en"],
         products: ["cellar"],

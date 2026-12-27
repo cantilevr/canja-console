@@ -1,11 +1,11 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 
-export type { LumeApiError };
+export type { CanjaApiError };
 
-export function isApiFailure(error: unknown): error is LumeApiError {
-  return error instanceof LumeApiError;
+export function isApiFailure(error: unknown): error is CanjaApiError {
+  return error instanceof CanjaApiError;
 }
 
 export function isUnreachable(error: unknown) {
-  return error instanceof LumeApiError && (error.status === null || error.status >= 500);
+  return error instanceof CanjaApiError && (error.status === null || error.status >= 500);
 }

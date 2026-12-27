@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import * as Sentry from "@sentry/react";
 import { useQuery } from "@tanstack/react-query";
 import { anAccount } from "@test/builders/account";
@@ -59,7 +59,7 @@ describe("PageError", () => {
     // when
     renderInAccount(anAccount(), Page, {
       load: failingToLoad(
-        new LumeApiError({ status: 500, code: "server.error", traceId: TRACE_ID }),
+        new CanjaApiError({ status: 500, code: "server.error", traceId: TRACE_ID }),
       ),
     });
 
@@ -77,7 +77,7 @@ describe("PageError", () => {
     // when
     renderInAccount(anAccount(), Page, {
       load: failingToLoad(
-        new LumeApiError({ status: null, code: "client.api.unreachable", traceId: null }),
+        new CanjaApiError({ status: null, code: "client.api.unreachable", traceId: null }),
       ),
     });
 
@@ -91,7 +91,7 @@ describe("PageError", () => {
     const user = userEvent.setup();
     renderInAccount(anAccount(), Page, {
       load: failingToLoad(
-        new LumeApiError({ status: 503, code: "server.unavailable", traceId: TRACE_ID }),
+        new CanjaApiError({ status: 503, code: "server.unavailable", traceId: TRACE_ID }),
         {
           times: 1,
         },
@@ -112,7 +112,7 @@ describe("PageError", () => {
     const answer = async () => {
       asked += 1;
       if (asked === 1)
-        throw new LumeApiError({ status: 503, code: "server.unavailable", traceId: TRACE_ID });
+        throw new CanjaApiError({ status: 503, code: "server.unavailable", traceId: TRACE_ID });
       return "Details";
     };
     renderInAccount(anAccount(), queryingPage(answer));
@@ -144,7 +144,7 @@ describe("PageError", () => {
     // when
     renderInAccount(anAccount(), Page, {
       load: failingToLoad(
-        new LumeApiError({ status: 500, code: "server.error", traceId: TRACE_ID }),
+        new CanjaApiError({ status: 500, code: "server.error", traceId: TRACE_ID }),
       ),
     });
 

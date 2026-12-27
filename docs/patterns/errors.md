@@ -1,7 +1,7 @@
 # Errors
 
 Where each failure shows, so the same failure looks the same everywhere. Every call fails as a
-`LumeApiError` (see `canja-api`'s `openapi.md`).
+`CanjaApiError` (see `canja-api`'s `openapi.md`).
 
 | Failure | Shows | Handled by |
 |---|---|---|
@@ -77,7 +77,7 @@ flowchart TD
 | `reload` | Reload | Recarregar |
 | `notFoundTitle` | Page not found | Página não encontrada |
 | `notFoundBody` | There's no page at this address. | Não há nenhuma página neste endereço. |
-| `goToLume` | Go to lume | Ir para o lume |
+| `goToCanja` | Go to lume | Ir para o lume |
 | `unreachableTitle` | Couldn't reach lume | Não foi possível contactar o lume |
 | `checkConnection` | Check your connection and try again. | Verifique a ligação e tente de novo. |
 | `accountNoAccessTitle` | No access to this account | Sem acesso a esta conta |

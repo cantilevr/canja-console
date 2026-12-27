@@ -40,7 +40,7 @@ The page is in `account` because it lists your accounts and reads the last one y
   answer at.
 - **The account:** with one account where you may connect an agent, the sentence names it. With
   more, a `Select` of them, sorted by name as the API gives them, starting on the last account you
-  opened in this browser when it's among them (`lume.lastAccount`, see `routing.md`), else on the
+  opened in this browser when it's among them (`canja.lastAccount`, see `routing.md`), else on the
   first. Accounts where you may not connect one aren't offered.
 - A refusal of Allow or Cancel as `identity.authorization.not_found`, `expired` or `answered` shows
   Gone. No answer, a 5xx or any other refusal shows `FormAlert` above the buttons, at the end of the

@@ -3,13 +3,13 @@ import { useId } from "react";
 import { type FieldError, type FieldValues, type Path, useController } from "react-hook-form";
 import { describedBy, FieldFrame } from "./field-frame";
 import { numberError, NumberInput } from "./number-field";
-import type { LumeFormState } from "./use-lume-form";
+import type { CanjaFormState } from "./use-canja-form";
 import { type NumberValue, useNumberText } from "./use-number-text";
 
 const CENTS_DECIMALS = 2;
 
 type Props<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   name: Path<Values>;
   label: string;
   invalidText: string;

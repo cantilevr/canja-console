@@ -1,11 +1,15 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { describe, expect, it } from "vitest";
 import { isApiFailure, isUnreachable } from "@/platform/api/failures";
 
 describe("isUnreachable", () => {
   it("holds when there was no answer", () => {
     // given
-    const error = new LumeApiError({ status: null, code: "client.api.unreachable", traceId: null });
+    const error = new CanjaApiError({
+      status: null,
+      code: "client.api.unreachable",
+      traceId: null,
+    });
 
     // when
     const result = isUnreachable(error);
@@ -16,7 +20,7 @@ describe("isUnreachable", () => {
 
   it("holds on a 5xx", () => {
     // given
-    const error = new LumeApiError({ status: 503, code: "server.unavailable", traceId: null });
+    const error = new CanjaApiError({ status: 503, code: "server.unavailable", traceId: null });
 
     // when
     const result = isUnreachable(error);
@@ -27,7 +31,7 @@ describe("isUnreachable", () => {
 
   it("doesn't hold on a refusal", () => {
     // given
-    const error = new LumeApiError({ status: 409, code: "conflict.stale", traceId: null });
+    const error = new CanjaApiError({ status: 409, code: "conflict.stale", traceId: null });
 
     // when
     const result = isUnreachable(error);
@@ -49,7 +53,7 @@ describe("isApiFailure", () => {
   it("holds for the API's failures", () => {
     // when
     const result = isApiFailure(
-      new LumeApiError({ status: 429, code: "identity.link.too_soon", traceId: null }),
+      new CanjaApiError({ status: 429, code: "identity.link.too_soon", traceId: null }),
     );
 
     // then

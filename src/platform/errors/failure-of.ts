@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError } from "@cantilevr/canja-api-client";
 import { causedByConsole } from "./caused-by-console";
 import type { Failure } from "./form-alert";
 import { referenceOf } from "./reference-of";
@@ -12,7 +12,7 @@ type Sentences = {
 };
 
 export function failureOf(
-  error: LumeApiError,
+  error: CanjaApiError,
   { unreachable, bug, fields = [] }: Sentences,
 ): Failure {
   if (isUnreachable(error)) return { text: unreachable, reference: referenceOf(error) };
@@ -21,7 +21,7 @@ export function failureOf(
   return { text: textFor(error), reference: referenceOf(error) };
 }
 
-export function isOnFields(error: LumeApiError, names: string[]) {
+export function isOnFields(error: CanjaApiError, names: string[]) {
   return (
     error.fields.length > 0 &&
     !causedByConsole(error) &&

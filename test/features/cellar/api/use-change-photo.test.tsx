@@ -36,7 +36,7 @@ describe("useChangePhoto", () => {
     // given
     const accountId = crypto.randomUUID();
     const wine = aWine({ version: 3 });
-    const answered = { ...wine, photoUrl: "http://files.lume.test/photo.png", version: 4 };
+    const answered = { ...wine, photoUrl: "http://files.canja.test/photo.png", version: 4 };
     const path = `/accounts/${accountId}/cellar/wines/${wine.id}`;
     const { result, queryClient } = await renderChangePhoto(accountId, wine.id);
     api.use(answer("get", `/accounts/${accountId}/cellar/wines`, aPageOf([wine])));

@@ -5,7 +5,7 @@ import type { DefaultValues } from "react-hook-form";
 import { describe, expect, it } from "vitest";
 import { recordAdds, renderWineForm, WINES_PATH } from "./wine-form";
 import { duplicateOffers, FormatsField, type Size } from "@/platform/forms/formats-field";
-import type { LumeFormState } from "@/platform/forms/use-lume-form";
+import type { CanjaFormState } from "@/platform/forms/use-canja-form";
 import { api, refuse } from "@/platform/testing/api";
 
 const sizes: Size[] = [
@@ -57,7 +57,7 @@ function renderFormats(offers: Offers = [{ volumeMl: 750, units: 1 }], isSaving 
   return user;
 }
 
-function Checking({ form }: { form: LumeFormState<AddWineRequest> }) {
+function Checking({ form }: { form: CanjaFormState<AddWineRequest> }) {
   return <output aria-label="Checking">{String(form.methods.formState.isValidating)}</output>;
 }
 

@@ -12,7 +12,7 @@ export function OutsideShellPage({ children }: Props) {
   const me = useMe();
 
   return (
-    <BarPage brand={t("lume")} aside={me.email} action={<SignOutButton variant="ghost" />}>
+    <BarPage brand={t("canja")} aside={me.email} action={<SignOutButton variant="ghost" />}>
       {children}
     </BarPage>
   );

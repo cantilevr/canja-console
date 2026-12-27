@@ -1,4 +1,4 @@
-import { codeOf, LumeApiError } from "@cantilevr/canja-api-client";
+import { CanjaApiError, codeOf } from "@cantilevr/canja-api-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -65,7 +65,7 @@ type Options<Schema extends RequestSchema, Answer> = {
   linkFor?: LinkFor;
 };
 
-export type LumeFormState<Values extends FieldValues> = {
+export type CanjaFormState<Values extends FieldValues> = {
   methods: UseFormReturn<Values, unknown, Values>;
   submit: (event?: React.BaseSyntheticEvent) => Promise<boolean>;
   hold: <Result>(work: () => Promise<Result>) => Promise<Result>;
@@ -80,7 +80,7 @@ export type LumeFormState<Values extends FieldValues> = {
   focusFirstError: () => Promise<void>;
 };
 
-export function useLumeForm<Schema extends RequestSchema, Answer>({
+export function useCanjaForm<Schema extends RequestSchema, Answer>({
   schema,
   defaults,
   action,
@@ -89,7 +89,7 @@ export function useLumeForm<Schema extends RequestSchema, Answer>({
   adds,
   checks,
   linkFor,
-}: Options<Schema, Answer>): LumeFormState<z.output<Schema>> {
+}: Options<Schema, Answer>): CanjaFormState<z.output<Schema>> {
   type Values = z.output<Schema>;
   const { t } = useTranslation("platform");
   const [failure, setFailure] = useState<Failure | null>(null);
@@ -138,7 +138,7 @@ export function useLumeForm<Schema extends RequestSchema, Answer>({
       showSaved();
       return true;
     } catch (error) {
-      if (!(error instanceof LumeApiError)) throw error;
+      if (!(error instanceof CanjaApiError)) throw error;
       if (isAccessChanged(error)) return false;
 
       if (isOnFields(error, fieldNames(defaults))) showUnderFields(methods, error);
@@ -157,7 +157,7 @@ export function useLumeForm<Schema extends RequestSchema, Answer>({
     return patchOf(values, current, schema);
   }
 
-  function staleOf(latest: Edits<Values, Answer>, error: LumeApiError): Failure {
+  function staleOf(latest: Edits<Values, Answer>, error: CanjaApiError): Failure {
     return { text: textFor(error), reference: null, loadLatest: () => loadLatest(latest) };
   }
 
@@ -172,7 +172,7 @@ export function useLumeForm<Schema extends RequestSchema, Answer>({
       setFailure(null);
       focusFirstField();
     } catch (error) {
-      if (!(error instanceof LumeApiError)) throw error;
+      if (!(error instanceof CanjaApiError)) throw error;
       if (isAccessChanged(error)) return;
       setFailure(failureOf(error, { ...sentences(), unreachable: t("checkConnection") }));
     } finally {
@@ -419,7 +419,7 @@ function versionOf(start: object) {
 
 function showUnderFields<Values extends FieldValues>(
   methods: UseFormReturn<Values, unknown, Values>,
-  error: LumeApiError,
+  error: CanjaApiError,
 ) {
   error.fields.forEach((refusal) =>
     methods.setError(pathOf(refusal.field) as Path<Values>, {

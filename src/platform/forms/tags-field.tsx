@@ -2,11 +2,11 @@ import { useId, useState } from "react";
 import { type FieldError, type FieldValues, type Path, useController } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { describedBy, FieldFrame } from "./field-frame";
-import type { LumeFormState } from "./use-lume-form";
+import type { CanjaFormState } from "./use-canja-form";
 import { TagInput } from "@/ui/tag-input";
 
 type Props<Values extends FieldValues> = {
-  form: LumeFormState<Values>;
+  form: CanjaFormState<Values>;
   name: Path<Values>;
   label: string;
   duplicateText: string;
