@@ -40,7 +40,6 @@ export default mergeConfig(
               "react-hook-form",
               "react-i18next",
               "sonner",
-              "zod",
             ],
           },
           test: {
