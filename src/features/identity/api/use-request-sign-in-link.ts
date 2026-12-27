@@ -3,7 +3,7 @@ import {
   permissionOf,
   schemas,
   useRequestSignInLink as useRequestSignInLinkMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import type { SignInLinkRequest } from "@/features/identity/model/sign-in-link";
 import { useAction } from "@/platform/access/use-action";
 

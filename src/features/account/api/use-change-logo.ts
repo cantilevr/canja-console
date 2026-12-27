@@ -2,7 +2,7 @@ import {
   getListMyAccountsQueryKey,
   permissionOf,
   useChangeLogo as useChangeLogoMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { accountOf } from "./use-account";
 import type { LogoChange } from "@/features/account/model/logo";

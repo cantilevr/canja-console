@@ -1,4 +1,4 @@
-import { configure } from "@cantilevr/lume-api-client";
+import { configure } from "@cantilevr/canja-api-client";
 
 export function configureApi() {
   configure({ baseUrl: import.meta.env.VITE_API_URL });

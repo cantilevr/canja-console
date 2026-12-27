@@ -1,4 +1,4 @@
-import type { AccountProduct, Permission } from "@cantilevr/lume-api-client";
+import type { AccountProduct, Permission } from "@cantilevr/canja-api-client";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { accountQuery } from "./account-query";

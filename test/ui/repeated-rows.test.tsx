@@ -1,4 +1,4 @@
-import { breakpoint } from "@cantilevr/lume-tokens";
+import { breakpoint } from "@cantilevr/canja-tokens";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";

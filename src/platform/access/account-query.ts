@@ -1,4 +1,4 @@
-import { getAccount, getGetAccountQueryKey } from "@cantilevr/lume-api-client";
+import { getAccount, getGetAccountQueryKey } from "@cantilevr/canja-api-client";
 import { queryOptions } from "@tanstack/react-query";
 
 export function accountQuery(accountId: string) {

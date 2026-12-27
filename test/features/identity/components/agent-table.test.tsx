@@ -1,4 +1,4 @@
-import type { AgentResponse } from "@cantilevr/lume-api-client";
+import type { AgentResponse } from "@cantilevr/canja-api-client";
 import { anAgent } from "@test/builders/identity";
 import { anOwner } from "@test/builders/people";
 import { screen, within } from "@testing-library/react";

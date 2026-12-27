@@ -1,4 +1,4 @@
-import type { AddWineRequest } from "@cantilevr/lume-api-client";
+import type { AddWineRequest } from "@cantilevr/canja-api-client";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { DefaultValues } from "react-hook-form";

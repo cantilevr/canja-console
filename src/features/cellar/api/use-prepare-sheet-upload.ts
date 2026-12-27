@@ -3,7 +3,7 @@ import {
   permissionOf,
   schemas,
   usePrepareSheetUpload as usePrepareSheetUploadMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import type { SheetUpload, UploadTarget } from "@/features/cellar/model/upload";
 import { useAction } from "@/platform/access/use-action";
 

@@ -1,4 +1,4 @@
-import { permissionOf, useSignOut as useSignOutMutation } from "@cantilevr/lume-api-client";
+import { permissionOf, useSignOut as useSignOutMutation } from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import i18next from "i18next";
 import { toast } from "sonner";

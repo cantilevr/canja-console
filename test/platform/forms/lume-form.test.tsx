@@ -1,4 +1,4 @@
-import { schemas } from "@cantilevr/lume-api-client";
+import { schemas } from "@cantilevr/canja-api-client";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";

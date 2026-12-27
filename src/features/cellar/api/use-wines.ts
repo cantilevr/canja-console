@@ -1,4 +1,8 @@
-import { getListWinesQueryKey, listWines, type WineResponsePage } from "@cantilevr/lume-api-client";
+import {
+  getListWinesQueryKey,
+  listWines,
+  type WineResponsePage,
+} from "@cantilevr/canja-api-client";
 import {
   type InfiniteData,
   infiniteQueryOptions,

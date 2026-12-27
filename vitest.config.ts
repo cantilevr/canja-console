@@ -27,7 +27,7 @@ export default mergeConfig(
           extends: true,
           optimizeDeps: {
             include: [
-              "@cantilevr/lume-api-client",
+              "@cantilevr/canja-api-client",
               "@hookform/resolvers/zod",
               "@sentry/react",
               "@tanstack/react-query",
@@ -40,7 +40,6 @@ export default mergeConfig(
               "react-hook-form",
               "react-i18next",
               "sonner",
-              "zod",
             ],
           },
           test: {

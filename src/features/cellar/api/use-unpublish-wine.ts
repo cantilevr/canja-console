@@ -1,7 +1,7 @@
 import {
   permissionOf,
   useUnpublishWine as useUnpublishWineMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { reloadAfterRefusal } from "./reload-after-refusal";
 import { reloadWineLists } from "./reload-wine-lists";

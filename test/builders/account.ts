@@ -1,4 +1,4 @@
-import type { AccountResponse } from "@cantilevr/lume-api-client";
+import type { AccountResponse } from "@cantilevr/canja-api-client";
 
 export function anAccount(account: Partial<AccountResponse> = {}): AccountResponse {
   return {

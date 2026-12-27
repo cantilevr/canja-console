@@ -1,4 +1,4 @@
-import type { AccountResponse, MeResponse } from "@cantilevr/lume-api-client";
+import type { AccountResponse, MeResponse } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import { render } from "@testing-library/react";

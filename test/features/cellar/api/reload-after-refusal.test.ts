@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import { aPageOf } from "@test/builders/account";
 import { aWine } from "@test/builders/wine";
 import { describe, expect, it, vi } from "vitest";

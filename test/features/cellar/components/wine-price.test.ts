@@ -1,4 +1,4 @@
-import type { OfferResponse } from "@cantilevr/lume-api-client";
+import type { OfferResponse } from "@cantilevr/canja-api-client";
 import { aWine } from "@test/builders/wine";
 import i18next from "i18next";
 import { describe, expect, it } from "vitest";

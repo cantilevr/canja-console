@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { anAccount } from "@test/builders/account";
 import { act, renderHook } from "@testing-library/react";

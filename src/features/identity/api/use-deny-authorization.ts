@@ -1,7 +1,7 @@
 import {
   permissionOf,
   useDenyAuthorization as useDenyAuthorizationMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { signInHrefFor } from "./use-authorization";
 import { useAction } from "@/platform/access/use-action";
 

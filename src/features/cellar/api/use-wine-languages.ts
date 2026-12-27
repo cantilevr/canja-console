@@ -1,4 +1,4 @@
-import { LumeApiError } from "@cantilevr/lume-api-client";
+import { LumeApiError } from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAccount } from "@/features/account";

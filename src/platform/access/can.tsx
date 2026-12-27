@@ -1,4 +1,4 @@
-import type { Permission } from "@cantilevr/lume-api-client";
+import type { Permission } from "@cantilevr/canja-api-client";
 import { useAccess } from "./use-access";
 
 type Props = {

@@ -1,4 +1,4 @@
-import { getListWinesQueryKey } from "@cantilevr/lume-api-client";
+import { getListWinesQueryKey } from "@cantilevr/canja-api-client";
 import type { QueryClient } from "@tanstack/react-query";
 
 export function reloadWineLists(queryClient: QueryClient, accountId: string) {

@@ -1,4 +1,4 @@
-import { changeMe, getGetMeQueryKey, getMe } from "@cantilevr/lume-api-client";
+import { changeMe, getGetMeQueryKey, getMe } from "@cantilevr/canja-api-client";
 import * as Sentry from "@sentry/react";
 import { aMe } from "@test/builders/identity";
 import { http, HttpResponse } from "msw";

@@ -1,4 +1,4 @@
-import { permissionOf, useRemoveWine as useRemoveWineMutation } from "@cantilevr/lume-api-client";
+import { permissionOf, useRemoveWine as useRemoveWineMutation } from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { reloadAfterRefusal } from "./reload-after-refusal";

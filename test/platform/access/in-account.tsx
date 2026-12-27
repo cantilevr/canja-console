@@ -1,4 +1,4 @@
-import type { AccountProduct, AccountResponse, Permission } from "@cantilevr/lume-api-client";
+import type { AccountProduct, AccountResponse, Permission } from "@cantilevr/canja-api-client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
   createMemoryHistory,

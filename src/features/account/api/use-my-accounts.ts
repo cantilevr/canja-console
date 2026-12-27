@@ -2,7 +2,7 @@ import {
   type AccountResponse,
   getListMyAccountsQueryKey,
   listMyAccounts,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { type QueryClient, queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { accountOf } from "./use-account";
 import { lastAccount } from "@/features/account/storage/last-account";

@@ -1,4 +1,4 @@
-import { getListWinesQueryKey, listWines } from "@cantilevr/lume-api-client";
+import { getListWinesQueryKey, listWines } from "@cantilevr/canja-api-client";
 import { type QueryClient, queryOptions, useQuery } from "@tanstack/react-query";
 import type { WineCounts, WineStatus } from "@/features/cellar/model/wine";
 

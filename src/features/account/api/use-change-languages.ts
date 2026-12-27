@@ -2,7 +2,7 @@ import {
   permissionOf,
   schemas,
   useChangeLanguages as useChangeLanguagesMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { accountOf } from "./use-account";
 import type { LanguagesChange } from "@/features/account/model/account";

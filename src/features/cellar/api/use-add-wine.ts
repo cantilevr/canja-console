@@ -3,7 +3,7 @@ import {
   permissionOf,
   schemas,
   useAddWine as useAddWineMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { wineOf, wineQuery } from "./use-wine";
 import { useWineLanguages } from "./use-wine-languages";

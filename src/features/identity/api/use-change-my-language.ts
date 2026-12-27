@@ -1,4 +1,4 @@
-import { getGetMeQueryKey, permissionOf, useChangeMe } from "@cantilevr/lume-api-client";
+import { getGetMeQueryKey, permissionOf, useChangeMe } from "@cantilevr/canja-api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import i18next from "i18next";
 import { toast } from "sonner";

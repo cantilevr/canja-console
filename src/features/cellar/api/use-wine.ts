@@ -4,7 +4,7 @@ import {
   LumeApiError,
   schemas,
   type WineResponse,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import {
   type QueryClient,
   queryOptions,

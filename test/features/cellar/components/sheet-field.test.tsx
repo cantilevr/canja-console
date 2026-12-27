@@ -1,4 +1,4 @@
-import type { Permission, WineResponse } from "@cantilevr/lume-api-client";
+import type { Permission, WineResponse } from "@cantilevr/canja-api-client";
 import { aPageOf } from "@test/builders/account";
 import { aMe } from "@test/builders/identity";
 import { anOwner, anOwnerWithout } from "@test/builders/people";

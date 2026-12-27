@@ -1,4 +1,4 @@
-import { breakpoint } from "@cantilevr/lume-tokens";
+import { breakpoint } from "@cantilevr/canja-tokens";
 import * as React from "react";
 
 const belowMedium = `(width < ${breakpoint.md})`;

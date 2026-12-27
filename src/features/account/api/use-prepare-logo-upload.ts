@@ -3,7 +3,7 @@ import {
   permissionOf,
   schemas,
   usePrepareLogoUpload as usePrepareLogoUploadMutation,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 import type { LogoUpload, LogoUploadTarget } from "@/features/account/model/logo";
 import { useAction } from "@/platform/access/use-action";
 

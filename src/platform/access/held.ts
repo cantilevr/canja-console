@@ -3,7 +3,7 @@ import {
   ownPermissions,
   type Permission,
   permissionOf,
-} from "@cantilevr/lume-api-client";
+} from "@cantilevr/canja-api-client";
 
 type Holder = { permissions: Permission[]; products: AccountProduct[] } | undefined;
 

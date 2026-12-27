@@ -1,4 +1,4 @@
-import type { AccountProduct } from "@cantilevr/lume-api-client";
+import type { AccountProduct } from "@cantilevr/canja-api-client";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "@tanstack/react-router";
 import { PackageX } from "lucide-react";
