@@ -13,7 +13,7 @@ The page is in `account` because it lists your accounts and reads the last one y
 
 | Call | When |
 |---|---|
-| `GET /identity/me`, in the route's `beforeLoad` | Opening, with an `authorization`: a 401 sends you to `/sign-in?authorization=<id>`; no answer or a 5xx shows "Couldn't reach lume" |
+| `GET /identity/me`, in the route's `beforeLoad` | Opening, with an `authorization`: a 401 sends you to `/sign-in?authorization=<id>`; no answer or a 5xx shows "Couldn't reach Canja" |
 | `GET /identity/authorizations/{id}`, `identity`'s `useAuthorization` | The route's loader: the agent's name, its client's id and kind, where it returns to, and when the request expires |
 | `GET /accounts`, `useMyAccounts` | The route's loader, every page, as `routing.md` says: the accounts offered are those whose `permissions` hold `identity:agents:connect`, `account`'s `useConnectableAccounts`, through `platform/access`' `isHeld` |
 | `POST /accounts/{accountId}/identity/agents`, `identity`'s `useAllowAuthorization`, with `authorization` and an `Idempotency-Key` | Allow. It answers 201 with `redirectTo` |
@@ -55,9 +55,9 @@ The page is in `account` because it lists your accounts and reads the last one y
   which call nothing, and while loading, it's the browser's choice, as on Sign in.
 - **Any other refusal while it loads,** of you, the request or your accounts (a 429 `request.too_many`,
   say), shows `platform`'s `PageFailed` filling the screen, since there's no shell for it to sit in.
-- Opening any state in the card moves focus to its title; Couldn't reach lume and This page couldn't
+- Opening any state in the card moves focus to its title; Couldn't reach Canja and This page couldn't
   load are `platform`'s full-screen pages, as elsewhere.
-- The tab's title is "Connect an agent · lume".
+- The tab's title is "Connect an agent · Canja".
 
 ## States
 
@@ -69,8 +69,8 @@ The page is in `account` because it lists your accounts and reads the last one y
 | [Invalid](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#connect-invalid), at `?error=` | Its icon beside the title, "This agent's request isn't valid", "Ask your agent to connect again. If it keeps happening, the agent's maker can fix it." | The page |
 | [Gone](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#connect-gone) | Its icon beside the title, "This request has expired", "Start again from your agent." | The page |
 | [No account to connect](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#connect-no-account) | "Only an account's owner can connect an agent", "Ask an owner of the account to connect it.", and Cancel, which answers the agent as Cancel does | The page |
-| Couldn't reach lume | As `errors.md` | The page |
-| This page couldn't load | Any other refusal while it loads, filling the screen as Couldn't reach lume does: as `errors.md`'s "This page couldn't load", with "Try again" and the reference when there's one | The page |
+| Couldn't reach Canja | As `errors.md` | The page |
+| This page couldn't load | Any other refusal while it loads, filling the screen as Couldn't reach Canja does: as `errors.md`'s "This page couldn't load", with "Try again" and the reference when there's one | The page |
 | [Loading](https://claude.ai/artifact/ACp8zsHfLyQ9AFe7f12HUs#connect-loading) | After 300 ms, as every route's pending state (`data.md`), the card with no header and a spinner in it | The page |
 
 ```mermaid

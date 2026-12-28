@@ -82,7 +82,7 @@ services:
       SPRING_FLYWAY_PASSWORD: lume_owner
       CANJA_ADMIN_APIKEYHASH: 42bcb4b57e74a968024bb150e4e6343655c7cd30729f090c15c5ca9cde1c18e7
       CANJA_EMAIL_SENDER: smtp
-      CANJA_EMAIL_FROM: lume <no-reply@canja.test>
+      CANJA_EMAIL_FROM: Canja <no-reply@canja.test>
       SPRING_MAIL_HOST: mailpit
       SPRING_MAIL_PORT: "1025"
       CANJA_WEB_SIGNINURL: https://localhost:4173/sign-in

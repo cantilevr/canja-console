@@ -104,7 +104,7 @@ describe("Wines", () => {
     expect(main.getByRole("heading", { level: 2, name: "No wines yet" })).toBeDefined();
     expect(main.getByText("Add your first wine.")).toBeDefined();
     expect(main.queryByRole("radiogroup", { name: "Status" })).toBeNull();
-    await waitFor(() => expect(document.title).toBe("Wines · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Wines · Casa Ferreira · Canja"));
   });
 
   it("offers Add a wine in its header and in No wines yet, which opens Add a wine", async () => {
@@ -356,7 +356,7 @@ describe("Wines", () => {
     expect(await main.findByRole("heading", { level: 1, name: "Vinhos" })).toBeDefined();
     expect(main.getByText("128 vinhos")).toBeDefined();
     expect(main.getByRole("button", { name: "Carregar mais" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Vinhos · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Vinhos · Casa Ferreira · Canja"));
   });
 
   it("says No wines yet in Portuguese", async () => {

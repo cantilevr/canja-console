@@ -46,14 +46,14 @@ describe("ModuleCard", () => {
         icon={null}
         name="Cellar"
         figures="12 published, 3 drafts"
-        line="cellar.lumeserve.com/quinta-x"
+        line="garrafeira.canja.pt/quinta-x"
         link={<a href="/wines">Open Cellar</a>}
       />,
     );
 
     // then
     expect(
-      screen.getByText("cellar.lumeserve.com/quinta-x").closest("[data-slot=card-content]"),
+      screen.getByText("garrafeira.canja.pt/quinta-x").closest("[data-slot=card-content]"),
     ).not.toBeNull();
   });
 

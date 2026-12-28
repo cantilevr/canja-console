@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { heightOf, pointers, setPointer } from "./control-height";
 import { LinkRow } from "@/ui/link-row";
 
-const HREF = "https://cellar.lumeserve.com/quinta-x";
+const HREF = "https://garrafeira.canja.pt/quinta-x";
 
 const actions = { copy: "Copy", copied: "Copied", open: "Open" };
 
@@ -16,7 +16,7 @@ describe("LinkRow", () => {
 
     // then
     expect(screen.getByText("Cellar")).toBeDefined();
-    expect(screen.getByText("cellar.lumeserve.com/quinta-x")).toBeDefined();
+    expect(screen.getByText("garrafeira.canja.pt/quinta-x")).toBeDefined();
   });
 
   it("has no buttons without actions", () => {

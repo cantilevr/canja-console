@@ -6,7 +6,7 @@ import { describedBy, FieldFrame } from "@/platform/forms/field-frame";
 import type { CanjaFormState } from "@/platform/forms/use-canja-form";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/ui/input-group";
 
-export const ADDRESS_PREFIX = "cellar.lumeserve.com/";
+export const ADDRESS_PREFIX = "garrafeira.canja.pt/";
 
 export function sharedLinkOf(address: string) {
   return `https://${ADDRESS_PREFIX}${address}`;

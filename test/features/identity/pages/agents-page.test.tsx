@@ -68,7 +68,7 @@ describe("Agents", () => {
       screen.getByText("AI agents that work in this account as whoever connected them."),
     ).toBeDefined();
     expect(within(screen.getByRole("table")).getByRole("cell", { name: "Claude" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Agents · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Agents · Casa Ferreira · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 

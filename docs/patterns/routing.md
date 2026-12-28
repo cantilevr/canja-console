@@ -32,7 +32,7 @@ key. `/accounts/{accountId}/cellar` goes to its wines.
 flowchart TD
   start(["/"]) --> me{"GET /identity/me"}
   me -- 401 --> signin["/sign-in"]
-  me -- "no answer, or a 5xx" --> unreachable["Couldn't reach lume"]
+  me -- "no answer, or a 5xx" --> unreachable["Couldn't reach Canja"]
   me -- you --> list["GET /accounts, every page"]
   list --> count{"How many accounts?"}
   count -- none --> none["The page for a person in no account"]

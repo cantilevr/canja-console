@@ -28,7 +28,7 @@ export const Route = createFileRoute("/connect")({
     return { request };
   },
   loader: ({ context }) => loadConnect(context.queryClient, context.request),
-  head: () => ({ meta: [{ title: `${i18next.t("connectPage", { ns: "account" })} · lume` }] }),
+  head: () => ({ meta: [{ title: `${i18next.t("connectPage", { ns: "account" })} · Canja` }] }),
   pendingComponent: ConnectLoading,
   errorComponent: ConnectFailure,
   component: ConnectRoute,

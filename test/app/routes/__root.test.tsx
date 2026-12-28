@@ -16,13 +16,13 @@ describe("the root route", () => {
     expect(await accessibilityViolations()).toEqual([]);
   });
 
-  it("goes to lume from Page not found", async () => {
+  it("goes to Canja from Page not found", async () => {
     // given
     const user = userEvent.setup();
     const { router } = renderRoute("/no-such-page", { as: aPerson() });
 
     // when
-    await user.click(await screen.findByRole("link", { name: "Go to lume" }));
+    await user.click(await screen.findByRole("link", { name: "Go to Canja" }));
 
     // then
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));

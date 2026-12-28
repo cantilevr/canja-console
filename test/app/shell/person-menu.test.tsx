@@ -88,9 +88,9 @@ describe("Your menu", () => {
     expect(
       items.slice(1, 4).map((item) => [item.getAttribute("href"), item.getAttribute("target")]),
     ).toEqual([
-      ["https://lumeserve.com/en/terms", "_blank"],
-      ["https://lumeserve.com/en/privacy", "_blank"],
-      ["https://lumeserve.com/en/data-processing-agreement", "_blank"],
+      ["https://canja.pt/en/terms", "_blank"],
+      ["https://canja.pt/en/privacy", "_blank"],
+      ["https://canja.pt/en/data-processing-agreement", "_blank"],
     ]);
   });
 
@@ -104,13 +104,13 @@ describe("Your menu", () => {
     // then
     expect(
       (await screen.findByRole("menuitem", { name: "Termos de serviço" })).getAttribute("href"),
-    ).toBe("https://lumeserve.com/pt/terms");
+    ).toBe("https://canja.pt/pt/terms");
     expect(
       screen.getByRole("menuitem", { name: "Política de privacidade" }).getAttribute("href"),
-    ).toBe("https://lumeserve.com/pt/privacy");
+    ).toBe("https://canja.pt/pt/privacy");
     expect(
       screen.getByRole("menuitem", { name: "Acordo de tratamento de dados" }).getAttribute("href"),
-    ).toBe("https://lumeserve.com/pt/data-processing-agreement");
+    ).toBe("https://canja.pt/pt/data-processing-agreement");
   });
 
   it("switches the pages at once and saves your language", async () => {

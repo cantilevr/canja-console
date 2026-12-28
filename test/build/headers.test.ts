@@ -2,9 +2,9 @@ import { headersFor } from "@build/headers";
 import { describe, expect, it } from "vitest";
 
 const production = {
-  apiUrl: "https://api.lumeserve.com",
+  apiUrl: "https://api.canja.pt",
   uploadOrigin: "https://abc123.r2.cloudflarestorage.com",
-  filesOrigin: "https://files.lumeserve.com",
+  filesOrigin: "https://files.canja.pt",
   sentryDsn: "https://key@o1.ingest.de.sentry.io/2",
 };
 
@@ -37,8 +37,8 @@ describe("headersFor", () => {
       "script-src 'self'",
       "style-src 'self'",
       "style-src-attr 'unsafe-inline'",
-      "img-src 'self' https://files.lumeserve.com blob:",
-      "connect-src 'self' https://api.lumeserve.com https://abc123.r2.cloudflarestorage.com https://o1.ingest.de.sentry.io",
+      "img-src 'self' https://files.canja.pt blob:",
+      "connect-src 'self' https://api.canja.pt https://abc123.r2.cloudflarestorage.com https://o1.ingest.de.sentry.io",
       "font-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'none'",

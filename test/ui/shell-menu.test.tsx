@@ -70,7 +70,7 @@ describe("The shell's menus", () => {
         <DropdownMenu open>
           <DropdownMenuTrigger>You</DropdownMenuTrigger>
           <ShellMenuContent align="end">
-            <ShellMenuExternalLink href="https://lumeserve.com/en/terms">
+            <ShellMenuExternalLink href="https://canja.pt/en/terms">
               Terms of service
             </ShellMenuExternalLink>
           </ShellMenuContent>
@@ -80,7 +80,7 @@ describe("The shell's menus", () => {
 
     // then
     const item = screen.getByRole("menuitem", { name: "Terms of service" });
-    expect(item.getAttribute("href")).toBe("https://lumeserve.com/en/terms");
+    expect(item.getAttribute("href")).toBe("https://canja.pt/en/terms");
     expect(item.getAttribute("target")).toBe("_blank");
     expect(item.getAttribute("rel")).toBe("noreferrer");
   });

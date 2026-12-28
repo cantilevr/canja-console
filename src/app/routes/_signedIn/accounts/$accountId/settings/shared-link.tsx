@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_signedIn/accounts/$accountId/settings/sh
   head: ({ match, params }) => ({
     meta: [
       {
-        title: `${i18next.t("sharedLink", { ns: "account" })} · ${accountName(match.context.queryClient, params.accountId)} · lume`,
+        title: `${i18next.t("sharedLink", { ns: "account" })} · ${accountName(match.context.queryClient, params.accountId)} · Canja`,
       },
     ],
   }),

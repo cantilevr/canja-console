@@ -22,7 +22,7 @@ Made of `Page`, `PageHeader`, and, by the import's status, `ImportRunning`, `Win
   published; one removed is no longer there.
 - **When it fails,** the page says why, from its `failure`, with "Try with other files", which opens
   `imports/new`. The files aren't kept for another try.
-- The tab's title is "Import · Casa Ferreira · lume". While it loads it shows `ImportSkeleton`.
+- The tab's title is "Import · Casa Ferreira · Canja". While it loads it shows `ImportSkeleton`.
 
 ## States
 

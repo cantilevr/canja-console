@@ -25,7 +25,7 @@ and a `ConfirmDialog`), a `Separator`, the form (see `forms.md`) and, without pe
 - The logo is shown whole, fitted inside a square on a muted background, never cropped.
 - The WhatsApp contact shows, and starts in the form, formatted: `+351 912 345 678`, with
   `formattedWhatsapp` (`components/whatsapp.ts`), which the home's summary uses too.
-- The tab's title is "Details · Casa Ferreira · lume", and follows a new name once it's saved
+- The tab's title is "Details · Casa Ferreira · Canja", and follows a new name once it's saved
   (`useChangeAccountDetails` invalidates the router). While it loads it shows its
   skeleton, `DetailsSkeleton`,
   the route's `pendingComponent`: the header, the logo's place and two fields (see `data.md`).

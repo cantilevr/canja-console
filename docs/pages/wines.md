@@ -48,7 +48,7 @@ milestone, "Import" on the right), `WineFilters`, `WineTable` and "Load more".
   match", whose "Clear filters" goes back to every wine. The filters show in both, not in "No wines
   yet".
 - A wine with no vintage shows "NV", the trade's own mark for non-vintage.
-- The shared link shows under the title once the account has an address: `cellar.lumeserve.com/quinta-x`,
+- The shared link shows under the title once the account has an address: `garrafeira.canja.pt/quinta-x`,
   muted, with Copy and Open (a new tab) as icon buttons after it (`CopyableLink`); Copy is named
   "Copied" for 2 seconds. Without one, the line says "Set the shared link to show your
   published wines.", linking to `settings/shared-link`, or, without `account:address:claim`, "No
@@ -57,7 +57,7 @@ milestone, "Import" on the right), `WineFilters`, `WineTable` and "Load more".
   `NoticeAlert` under the header, above the filters and the table: "Buyers can't contact you or
   send you a cart until you add your WhatsApp.", with "Add WhatsApp", to `settings/details`, or,
   without `account:details:change`, without the button. It goes once the account has one.
-- The tab's title is "Wines · Casa Ferreira · lume". While it loads it shows its skeleton,
+- The tab's title is "Wines · Casa Ferreira · Canja". While it loads it shows its skeleton,
   `WinesSkeleton`: the header with a bar for its line, the filters and five rows.
 
 ## States

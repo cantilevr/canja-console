@@ -9,7 +9,7 @@ async function openWithNone() {
   const [account] = owner.accounts;
   api.use(answer("get", `/accounts/${account.id}/identity/agents`, []));
   renderRoute(`/accounts/${account.id}/settings/agents`, { as: owner });
-  return screen.findByRole("textbox", { name: "lume's address for agents" });
+  return screen.findByRole("textbox", { name: "Canja's address for agents" });
 }
 
 describe("NoAgents", () => {
@@ -24,19 +24,19 @@ describe("NoAgents", () => {
     // then
     expect(screen.getByRole("heading", { name: "No agents connected" })).toBeDefined();
     expect(
-      screen.getByText("Add lume to your agent, then allow it here when it asks."),
+      screen.getByText("Add Canja to your agent, then allow it here when it asks."),
     ).toBeDefined();
   });
 
-  it("shows lume's MCP address, the API's with /mcp after it, read-only", async () => {
+  it("shows Canja's MCP address, the API's with /mcp after it, read-only", async () => {
     // given
-    vi.stubEnv("VITE_API_URL", "https://api.lumeserve.com");
+    vi.stubEnv("VITE_API_URL", "https://api.canja.pt");
 
     // when
     const field = await openWithNone();
 
     // then
-    expect((field as HTMLInputElement).value).toBe("https://api.lumeserve.com/mcp");
+    expect((field as HTMLInputElement).value).toBe("https://api.canja.pt/mcp");
     expect((field as HTMLInputElement).readOnly).toBe(true);
   });
 });

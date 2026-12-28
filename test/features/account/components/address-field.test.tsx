@@ -38,10 +38,10 @@ describe("AddressField", () => {
     render(<AddressForm />);
 
     // then
-    expect(screen.getByText("cellar.lumeserve.com/")).toBeDefined();
+    expect(screen.getByText("garrafeira.canja.pt/")).toBeDefined();
     expect(
       screen.getByRole("textbox", {
-        description: "cellar.lumeserve.com/ Choose the address buyers will see.",
+        description: "garrafeira.canja.pt/ Choose the address buyers will see.",
       }),
     ).toBe(addressField());
   });
@@ -54,7 +54,7 @@ describe("AddressField", () => {
     expect(addressField().value).toBe("casa-ferreira");
     expect(
       screen.getByRole("textbox", {
-        description: "cellar.lumeserve.com/ 3 to 40 letters, digits and hyphens.",
+        description: "garrafeira.canja.pt/ 3 to 40 letters, digits and hyphens.",
       }),
     ).toBe(addressField());
   });
@@ -102,7 +102,7 @@ describe("AddressField", () => {
     expect(
       await screen.findByRole("textbox", {
         description:
-          "cellar.lumeserve.com/ Use 3 to 40 lowercase letters, digits and single hyphens, not at the start or end.",
+          "garrafeira.canja.pt/ Use 3 to 40 lowercase letters, digits and single hyphens, not at the start or end.",
       }),
     ).toBe(addressField());
   });

@@ -135,7 +135,7 @@ describe("A wine", () => {
     expect(screen.getByRole("group", { name: "Photo" })).toBeDefined();
     expect(screen.getByRole("group", { name: "Technical sheet" })).toBeDefined();
     await waitFor(() =>
-      expect(document.title).toBe("Quinta do Crasto Reserva 2019 · Casa Ferreira · lume"),
+      expect(document.title).toBe("Quinta do Crasto Reserva 2019 · Casa Ferreira · Canja"),
     );
     expect(await accessibilityViolations()).toEqual([]);
   });
@@ -146,7 +146,7 @@ describe("A wine", () => {
 
     // then
     expect(await screen.findByRole("heading", { level: 1, name: "Wine" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Wine · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Wine · Casa Ferreira · Canja"));
   });
 
   it("saves the whole wine, each format with its new price, with the version it opened with, and shows the answer", async () => {
@@ -188,7 +188,7 @@ describe("A wine", () => {
       screen.getByRole("heading", { level: 1, name: "Quinta do Crasto Reserva 2020" }),
     ).toBeDefined();
     await waitFor(() =>
-      expect(document.title).toBe("Quinta do Crasto Reserva 2020 · Casa Ferreira · lume"),
+      expect(document.title).toBe("Quinta do Crasto Reserva 2020 · Casa Ferreira · Canja"),
     );
   });
 

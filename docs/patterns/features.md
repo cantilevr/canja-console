@@ -29,7 +29,7 @@ src/
                             TagsField, TranslatedField, FormatsField, FormActions, useSavedFor
     i18n/                   i18next's setup, the platform namespace, textFor, formattedMoney, formattedNumber,
                             formattedPercent, formattedDate and formattedDateTime,
-                            legalUrl: a legal text's address on lumeserve.com, in a language
+                            legalUrl: a legal text's address on canja.pt, in a language
     errors/                 the error pages, FormAlert, failureOf, Reference, referenceOf, causedByConsole, Sentry
     loading/                useDelayedPending, and the pending times the router uses
     testing/                renderRoute, answer, refuse, noAnswer, accessibilityViolations; the one part of platform/ that imports app/
@@ -116,7 +116,7 @@ features/account/
     account-no-access-page.tsx
     account-failed-page.tsx
   components/               the parts its pages are made of
-    outside-shell-page.tsx  the bar outside the shell: lume, your email and Sign out
+    outside-shell-page.tsx  the bar outside the shell: Canja, your email and Sign out
     sign-out-button.tsx     Sign out, with its icon, which the spinner replaces: ghost on the bar, outline on No account
     account-logo.tsx
     account-summary.tsx
@@ -184,7 +184,7 @@ features/account/
   home draws each `card` whose module you have,
   Shared link each `linkLine`, and Languages asks each `namedOnlyIn` for its count.
 - `linkLine`, optional, is `ComponentType<{ link: string; hasWhatsapp: boolean; asValue: boolean }>`:
-  the product's own line on Shared link, given the account's link (`https://cellar.lumeserve.com/quinta-x`),
+  the product's own line on Shared link, given the account's link (`https://garrafeira.canja.pt/quinta-x`),
   whether the account has a WhatsApp contact, and `asValue` for a reader without
   `account:address:claim`, who sees the link as a value, with no Copy and Open. Cellar's is
   `CellarLinkLine`. Shared link draws one for each module you have (`hasModule`).

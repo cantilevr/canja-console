@@ -57,7 +57,7 @@ describe("Languages", () => {
     expect(within(main).getByRole("heading", { level: 1, name: "Languages" })).toBeDefined();
     expect(screen.getByRole("group", { name: "Languages" })).toBeDefined();
     expect(screen.getByRole("button", { name: "Save" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Languages · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Languages · Casa Ferreira · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 

@@ -70,11 +70,13 @@ describe("the sign-in page", () => {
     openSignIn();
 
     // then
-    expect(await screen.findByRole("heading", { level: 1, name: "Sign in to lume" })).toBeDefined();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Sign in to Canja" }),
+    ).toBeDefined();
     expect(screen.getByText("We'll email you a link to sign in, with no password.")).toBeDefined();
     expect(screen.getByLabelText("Email").getAttribute("placeholder")).toBe("name@example.com");
     expect(screen.queryByText("Your session ended. Sign in again.")).toBeNull();
-    await waitFor(() => expect(document.title).toBe("Sign in · lume"));
+    await waitFor(() => expect(document.title).toBe("Sign in · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -94,7 +96,7 @@ describe("the sign-in page", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
   });
 
-  it("asks for your email when lume can't tell whether you're signed in", async () => {
+  it("asks for your email when Canja can't tell whether you're signed in", async () => {
     // given
     api.use(noAnswer("get", "/identity/me"));
 
@@ -102,7 +104,7 @@ describe("the sign-in page", () => {
     renderRoute("/sign-in");
 
     // then
-    expect(await screen.findByRole("heading", { name: "Sign in to lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Sign in to Canja" })).toBeDefined();
   });
 
   it("refuses a badly formed email before sending it", async () => {
@@ -404,7 +406,7 @@ describe("the sign-in page", () => {
     await changeLanguage("pt");
     sendLinks();
     openSignIn();
-    expect(await screen.findByRole("heading", { name: "Entrar no lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Entrar na Canja" })).toBeDefined();
     const user = userEvent.setup();
 
     // when
@@ -428,16 +430,16 @@ describe("the sign-in page", () => {
       "By signing in, you accept the Terms of service and the Data processing agreement. Privacy policy.",
     );
     expect(legalLinks()).toEqual([
-      ["Terms of service", "https://lumeserve.com/en/terms", "_blank"],
-      ["Data processing agreement", "https://lumeserve.com/en/data-processing-agreement", "_blank"],
-      ["Privacy policy", "https://lumeserve.com/en/privacy", "_blank"],
+      ["Terms of service", "https://canja.pt/en/terms", "_blank"],
+      ["Data processing agreement", "https://canja.pt/en/data-processing-agreement", "_blank"],
+      ["Privacy policy", "https://canja.pt/en/privacy", "_blank"],
     ]);
   });
 
   it("links the legal texts in Portuguese when the page is in Portuguese", async () => {
     // given
     openSignIn();
-    await screen.findByRole("heading", { name: "Sign in to lume" });
+    await screen.findByRole("heading", { name: "Sign in to Canja" });
     const user = userEvent.setup();
 
     // when
@@ -449,13 +451,13 @@ describe("the sign-in page", () => {
       "Ao entrar, aceita os Termos de serviço e o Acordo de tratamento de dados. Política de privacidade.",
     );
     expect(screen.getByRole("link", { name: "Termos de serviço" }).getAttribute("href")).toBe(
-      "https://lumeserve.com/pt/terms",
+      "https://canja.pt/pt/terms",
     );
     expect(
       screen.getByRole("link", { name: "Acordo de tratamento de dados" }).getAttribute("href"),
-    ).toBe("https://lumeserve.com/pt/data-processing-agreement");
+    ).toBe("https://canja.pt/pt/data-processing-agreement");
     expect(screen.getByRole("link", { name: "Política de privacidade" }).getAttribute("href")).toBe(
-      "https://lumeserve.com/pt/privacy",
+      "https://canja.pt/pt/privacy",
     );
   });
 
@@ -476,15 +478,15 @@ describe("the sign-in page", () => {
     // given
     const user = userEvent.setup();
     openSignIn();
-    await screen.findByRole("heading", { name: "Sign in to lume" });
+    await screen.findByRole("heading", { name: "Sign in to Canja" });
 
     // when
     await user.click(screen.getByRole("button", { name: "Português" }));
 
     // then
-    expect(await screen.findByRole("heading", { name: "Entrar no lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Entrar na Canja" })).toBeDefined();
     expect(localStorage.getItem("canja.language")).toBe("pt");
-    await waitFor(() => expect(document.title).toBe("Entrar · lume"));
+    await waitFor(() => expect(document.title).toBe("Entrar · Canja"));
   });
 
   it("sends the agent's request with the link, and keeps it in the address", async () => {
@@ -516,7 +518,7 @@ describe("the sign-in page", () => {
     await user.click(screen.getByRole("button", { name: "Use a different email" }));
 
     // then
-    expect(await screen.findByRole("heading", { name: "Sign in to lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Sign in to Canja" })).toBeDefined();
     expect(sent).toEqual([
       { email: "ana@casa.pt", authorization: AUTHORIZATION_ID },
       { email: "ana@casa.pt", authorization: AUTHORIZATION_ID },
@@ -661,7 +663,7 @@ describe("opening the email's link", () => {
     await user.click(screen.getByRole("button", { name: "Use a different email" }));
 
     // then
-    expect(await screen.findByRole("heading", { name: "Sign in to lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Sign in to Canja" })).toBeDefined();
     expect(screen.getByLabelText("Email")).toHaveProperty("value", "ana@casa.pt");
   });
 
@@ -772,7 +774,7 @@ describe("opening the email's link", () => {
     const { sent } = signIns();
     api.use(answer("get", "/identity/me", aMe()), answer("get", "/accounts", aPageOf([])));
     const { router } = openSignIn();
-    await screen.findByRole("heading", { name: "Sign in to lume" });
+    await screen.findByRole("heading", { name: "Sign in to Canja" });
     api.use(answer("get", "/identity/me", aMe()));
 
     // when

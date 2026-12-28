@@ -26,7 +26,7 @@ Made of `Page`, `PageHeader` ("Add a wine") and `WineForm`, which the wine's pag
   `/cellar/wines/{wine}` (`forms.md`, `linkFor`); what's typed stays, so the seller can change it and
   save, or leave it. A draft without a producer or a name is never refused so.
 - "Cancel" goes back to Wines, asking first when something was typed (see `forms.md`).
-- The tab's title is "Add a wine · Casa Ferreira · lume".
+- The tab's title is "Add a wine · Casa Ferreira · Canja".
 
 ## The form
 

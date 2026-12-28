@@ -33,12 +33,12 @@ agents, or `NoAgents`, a `PageMessage` with how to connect one and Canja's MCP a
   "Couldn't disconnect the agent. Try again.", the reference when there's one, and the row stays.
   Disconnecting an agent already gone answers 204 too, so it reads as done. A 403 `access.denied` shows
   only the access toast (`access.md`).
-- **With none,** `Empty`: "No agents connected", "Add lume to your agent, then allow it here when it
+- **With none,** `Empty`: "No agents connected", "Add Canja to your agent, then allow it here when it
   asks.", and Canja's MCP address in a read-only field with Copy, which says "Copied" for 2 seconds,
   as the shared link's does. The address is the API's, `VITE_API_URL` resolved against Console's own
-  origin, with `/mcp` after it: `https://api.lumeserve.com/mcp` in production.
+  origin, with `/mcp` after it: `https://api.canja.pt/mcp` in production.
 - Settings shows it as "Agents", after Languages, only with `identity:agents:list` (see `shell.md`).
-- The tab's title is "Agents · Casa Ferreira · lume". While it loads it shows `AgentsSkeleton`: the
+- The tab's title is "Agents · Casa Ferreira · Canja". While it loads it shows `AgentsSkeleton`: the
   header and three rows.
 
 ## States
@@ -74,7 +74,7 @@ agents, or `NoAgents`, a `PageMessage` with how to connect one and Canja's MCP a
 | `disconnectFailed` | Couldn't disconnect the agent. Try again. | Não foi possível desligar o agente. Tente de novo. |
 | `identity.agent.not_found` | This agent is no longer connected. | Este agente já não está ligado. |
 | `noAgentsTitle` | No agents connected | Nenhum agente ligado |
-| `noAgentsBody` | Add lume to your agent, then allow it here when it asks. | Adicione o lume ao seu agente e, quando ele pedir, permita-o aqui. |
-| `mcpAddress` | lume's address for agents | Endereço do lume para agentes |
+| `noAgentsBody` | Add Canja to your agent, then allow it here when it asks. | Adicione a Canja ao seu agente e, quando ele pedir, permita-o aqui. |
+| `mcpAddress` | Canja's address for agents | Endereço da Canja para agentes |
 | `copy` | Copy | Copiar |
 | `copied` | Copied | Copiado |

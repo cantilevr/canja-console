@@ -48,7 +48,7 @@ until then, when the page is opened or the tab comes back.
 | No module you may use | No cards | The page |
 
 "Edit details" goes to `/accounts/{accountId}/settings/details`. The tab's title is "Home · Casa Ferreira
-· lume". While it loads it shows its skeleton,
+· Canja". While it loads it shows its skeleton,
 `HomeSkeleton`, the route's `pendingComponent` (see `data.md`): the header, the summary, and a
 `ModuleCardSkeleton` for each module you have, with a bar for its line.
 

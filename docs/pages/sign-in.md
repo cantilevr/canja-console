@@ -9,7 +9,7 @@ language below it: "Português · English", the language in effect as text and t
 Under the card, above the language, a line in small text says that signing in accepts Canja's terms,
 `acceptTerms`: "By signing in, you accept the Terms of service and the Data processing agreement.
 Privacy policy." Each name links to its text on Canja's site in the page's language,
-`https://lumeserve.com/pt/terms` or `/en/terms` (`platform`'s `legalUrl`), in a new tab. It shows on
+`https://canja.pt/pt/terms` or `/en/terms` (`platform`'s `legalUrl`), in a new tab. It shows on
 every state of the page.
 
 ## Calls
@@ -92,7 +92,7 @@ stateDiagram-v2
 | Key | English | Portuguese |
 |---|---|---|
 | `signInPage` | Sign in | Entrar |
-| `signInTitle` | Sign in to lume | Entrar no lume |
+| `signInTitle` | Sign in to Canja | Entrar na Canja |
 | `signInHint` | We'll email you a link to sign in, with no password. | Enviamos-lhe um link para entrar, sem palavra-passe. |
 | `email` | Email | Email |
 | `emailPlaceholder` | name@example.com | nome@exemplo.pt |

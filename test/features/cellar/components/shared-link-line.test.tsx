@@ -24,10 +24,10 @@ describe("SharedLinkLine", () => {
     const line = await lineOf(anOwner({ address: "quinta-x", products: ["cellar"] }));
 
     // then
-    expect(line.getByText("cellar.lumeserve.com/quinta-x")).toBeDefined();
+    expect(line.getByText("garrafeira.canja.pt/quinta-x")).toBeDefined();
     expect(line.getByRole("button", { name: "Copy" })).toBeDefined();
     expect(line.getByRole("link", { name: "Open" }).getAttribute("href")).toBe(
-      "https://cellar.lumeserve.com/quinta-x",
+      "https://garrafeira.canja.pt/quinta-x",
     );
   });
 
