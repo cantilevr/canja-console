@@ -172,8 +172,8 @@ link:
   Playwright's `ignoreHTTPSErrors`.
 - `e2e/files-setup.sh` creates the `canja-files` bucket, a CORS rule allowing the test's Console
   address to `PUT` and `GET`, and public reads of its objects, as R2's public bucket. Postgres starts
-  with `e2e/postgres-init.sql`, which creates the `lume` database, `lume_owner` and `lume_app`, and
-  grants `lume_owner` `CREATE` on it, as production's grant Job does.
+  with `e2e/postgres-init.sql`, which creates the `canja` database, `canja_owner` and `canja_app`, and
+  grants `canja_owner` `CREATE` on it, as production's grant Job does.
 
 Two limits the tests use: a logo is at most 2 MB, 2,097,152 bytes, inclusive, as the API's `max`;
 "Saved" shows for 3 seconds.
