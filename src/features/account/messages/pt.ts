@@ -44,7 +44,7 @@ export const pt = {
   changeAddress: "Alterar",
   "account.address.invalid":
     "Use 3 a 40 letras minúsculas, algarismos e hífenes simples, não no início nem no fim.",
-  "account.address.reserved": "Este endereço é do próprio lume. Escolha outro.",
+  "account.address.reserved": "Este endereço é da própria Canja. Escolha outro.",
   "account.address.taken": "Outra conta tem este endereço. Escolha outro.",
   languages: "Idiomas",
   languagesHint:

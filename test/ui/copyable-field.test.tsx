@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { heightOf, pointers, setPointer } from "./control-height";
 import { CopyableField } from "@/ui/copyable-field";
 
-const VALUE = "https://api.lumeserve.com/mcp";
+const VALUE = "https://api.canja.pt/mcp";
 
 function renderField() {
   return render(

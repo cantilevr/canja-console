@@ -1,7 +1,7 @@
 # Choose an account
 
 `/accounts`, in `features/account`. Where `/` sends a person in several accounts with none
-remembered, and where "All accounts" leads. No shell: a bar with lume, your email and Sign out.
+remembered, and where "All accounts" leads. No shell: a bar with Canja, your email and Sign out.
 
 ## Calls
 
@@ -12,7 +12,7 @@ remembered, and where "All accounts" leads. No shell: a bar with lume, your emai
 
 Choosing an account opens its home. With one account, `/accounts` goes to its home; with none, to `/`.
 While your accounts load, after 300 ms, it's the accounts' skeleton, under the bar; if they can't,
-"Couldn't reach lume" (see `errors.md`). The tab's title is "Your accounts · lume".
+"Couldn't reach Canja" (see `errors.md`). The tab's title is "Your accounts · Canja".
 
 ## States
 

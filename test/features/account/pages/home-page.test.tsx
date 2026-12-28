@@ -37,7 +37,7 @@ describe("Home", () => {
     ).toBeDefined();
     expect(within(main).getByRole("link", { name: "Edit details" })).toBeDefined();
     expect(within(main).getByText("WhatsApp")).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Home · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Home · Casa Ferreira · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -80,7 +80,7 @@ describe("Home", () => {
 
     // then
     expect(await screen.findByRole("link", { name: "Editar detalhes" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Início · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Início · Casa Ferreira · Canja"));
   });
 
   it("shows Cellar's card with Cellar on and cellar:wines:list", async () => {

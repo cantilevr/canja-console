@@ -50,7 +50,7 @@ describe("Add a wine", () => {
 
     // then
     expect(screen.getByLabelText("Producer")).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Add a wine · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Add a wine · Casa Ferreira · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -286,6 +286,6 @@ describe("Add a wine", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Adicionar vinho" })).toBeDefined();
     expect(screen.getByLabelText("Castas")).toBeDefined();
     expect(screen.getByRole("link", { name: "Cancelar" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Adicionar vinho · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Adicionar vinho · Casa Ferreira · Canja"));
   });
 });

@@ -35,7 +35,7 @@ Made of `Page`, `PageHeader` ("Import wines", a line under it), `ImportFiles` (a
 - A file that can't upload shows "Couldn't upload this file." on its row, with Try again.
 - Leaving with files picked but not started asks first: "Leave without importing?", since the
   uploads would be lost.
-- The tab's title is "Import · Casa Ferreira · lume".
+- The tab's title is "Import · Casa Ferreira · Canja".
 
 ## States
 

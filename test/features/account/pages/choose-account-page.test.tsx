@@ -37,7 +37,7 @@ describe("Choose an account", () => {
     expect(within(first).getByText("Menu")).toBeDefined();
     expect(within(second).getByText("Adega do Porto")).toBeDefined();
     expect(screen.getByText("ana@casa.pt")).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Your accounts · lume"));
+    await waitFor(() => expect(document.title).toBe("Your accounts · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -69,7 +69,7 @@ describe("Choose an account", () => {
         "Pertence a mais do que uma conta. Pode mudar de conta a qualquer momento, no topo do menu.",
       ),
     ).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("As suas contas · lume"));
+    await waitFor(() => expect(document.title).toBe("As suas contas · Canja"));
   });
 
   it("shows the accounts' skeleton while they load", async () => {
@@ -106,7 +106,7 @@ describe("Choose an account", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
   });
 
-  it("shows Couldn't reach lume when your accounts can't load", async () => {
+  it("shows Couldn't reach Canja when your accounts can't load", async () => {
     // given
     api.use(answer("get", "/identity/me", aMe()), noAnswer("get", "/accounts"));
 
@@ -114,7 +114,7 @@ describe("Choose an account", () => {
     renderRoute("/accounts");
 
     // then
-    expect(await screen.findByRole("heading", { name: "Couldn't reach lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Couldn't reach Canja" })).toBeDefined();
   });
 
   it("signs you out from the bar, back to /sign-in, forgetting the last account", async () => {

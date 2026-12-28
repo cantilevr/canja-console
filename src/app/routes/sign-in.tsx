@@ -28,7 +28,7 @@ export const Route = createFileRoute("/sign-in")({
 
     return { signInToken };
   },
-  head: () => ({ meta: [{ title: `${i18next.t("signInPage", { ns: "identity" })} · lume` }] }),
+  head: () => ({ meta: [{ title: `${i18next.t("signInPage", { ns: "identity" })} · Canja` }] }),
   pendingComponent: PageSpinner,
   component: SignInRoute,
 });

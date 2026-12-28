@@ -11,7 +11,7 @@ describe("PageMessage", () => {
         icon={null}
         title="Page not found"
         description="There's no page at this address."
-        action={<button>Go to lume</button>}
+        action={<button>Go to Canja</button>}
         footer="Reference: 4bf92f35"
       />,
     );
@@ -19,17 +19,17 @@ describe("PageMessage", () => {
     // then
     expect(screen.getByRole("heading", { level: 2, name: "Page not found" })).toBeDefined();
     expect(screen.getByText("There's no page at this address.")).toBeDefined();
-    expect(screen.getByRole("button", { name: "Go to lume" })).toBeDefined();
+    expect(screen.getByRole("button", { name: "Go to Canja" })).toBeDefined();
     expect(screen.getByText("Reference: 4bf92f35")).toBeDefined();
   });
 
   it("fills the screen as the page's main content when asked", () => {
     // when
-    render(<PageMessage fillsScreen icon={null} title="Couldn't reach lume" />);
+    render(<PageMessage fillsScreen icon={null} title="Couldn't reach Canja" />);
 
     // then
     expect(screen.getByRole("main").getBoundingClientRect().height).toBe(window.innerHeight);
-    expect(screen.getByRole("heading", { level: 1, name: "Couldn't reach lume" })).toBeDefined();
+    expect(screen.getByRole("heading", { level: 1, name: "Couldn't reach Canja" })).toBeDefined();
   });
 
   it("stays within its area otherwise", () => {

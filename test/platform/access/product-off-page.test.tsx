@@ -25,7 +25,7 @@ describe("Product off", () => {
     // then
     expect(await screen.findByRole("heading", { level: 1, name: "Cellar isn't on" })).toBeDefined();
     expect(
-      screen.getByText("Cellar isn't on for Casa Ferreira. Contact lume to turn it on."),
+      screen.getByText("Cellar isn't on for Casa Ferreira. Contact Canja to turn it on."),
     ).toBeDefined();
     expect(screen.queryByRole("heading", { name: "Wines" })).toBeNull();
     expect(await accessibilityViolations()).toEqual([]);
@@ -39,7 +39,7 @@ describe("Product off", () => {
 
     // then
     expect(await screen.findByText("Cellar isn't on for Casa Ferreira.")).toBeDefined();
-    expect(screen.queryByText(/Contact lume/)).toBeNull();
+    expect(screen.queryByText(/Contact Canja/)).toBeNull();
   });
 
   it("goes to the account's home", async () => {
@@ -67,7 +67,7 @@ describe("Product off", () => {
     // then
     expect(await screen.findByRole("heading", { name: "Cellar não está ativo" })).toBeDefined();
     expect(
-      screen.getByText("Cellar não está ativo em Casa Ferreira. Contacte o lume para o ativar."),
+      screen.getByText("Cellar não está ativo em Casa Ferreira. Contacte a Canja para o ativar."),
     ).toBeDefined();
     expect(screen.getByRole("link", { name: "Ir para o início" })).toBeDefined();
   });

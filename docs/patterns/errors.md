@@ -18,7 +18,7 @@ Where each failure shows, so the same failure looks the same everywhere. Every c
 | A list's next page, from "Load more": no answer, a 5xx, or any other 4xx | `FailureAlert` under the list, with the reference when there's one; the rows loaded and "Load more" stay | The page: Wines |
 | The connect page's data, outside the shell: any 4xx it doesn't handle itself | "This page couldn't load.", "Check your connection and try again.", filling the screen, with "Try again" and the reference when there's one | `PageFailed` with `fillsScreen`, from the connect route (`pages/connect.md`) |
 | A page's data in the shell: no answer, a 5xx, or any other 4xx | "This page couldn't load.", "Check your connection and try again.", in the shell, with "Try again" and the reference when there's one | `PageError`, the router's default error page, from `platform/errors`. Its "Try again" loads the route again, and lets a query that failed in the page itself, as Wines' list does when a filter changes, ask again on mounting |
-| `GET /identity/me` or your accounts: no answer, or a 5xx | "Couldn't reach lume", a page of its own, with "Try again" | The signed-in layout, for you; `/` and `/accounts`, for your accounts (`UnreachableFailure`) |
+| `GET /identity/me` or your accounts: no answer, or a 5xx | "Couldn't reach Canja", a page of its own, with "Try again" | The signed-in layout, for you; `/` and `/accounts`, for your accounts (`UnreachableFailure`) |
 | An address that isn't a page | "Page not found", a page of its own | The root route |
 | A bug in Console: a page throws | In the shell: "Something went wrong on this page.", with "Reload", and sent to Sentry | `PageError` |
 | A code with no sentence | "This couldn't be done." | `platform/errors` |
@@ -30,7 +30,7 @@ flowchart TD
   kind -- "an action" --> alert["FormAlert, above the buttons"]
   kind -- "a page's data, in the shell" --> page["This page couldn't load, in the shell"]
   kind -- "the account's own load" --> acct["No access to this account, or This account couldn't load, without the shell"]
-  kind -- "you or your accounts" --> lume["Couldn't reach lume"]
+  kind -- "you or your accounts" --> unreachable["Couldn't reach Canja"]
   kind -- "any other call" --> status{"401 or 403?"}
   status -- 401 --> signin["/sign-in, session ended"]
   status -- 403 --> reload["The account reloads, the route checks again, a toast"]
@@ -59,8 +59,8 @@ flowchart TD
 
 | Page | Shows |
 |---|---|
-| Page not found | "Page not found", "There's no page at this address.", "Go to lume" (to `/`) |
-| Couldn't reach lume | "Couldn't reach lume", "Check your connection and try again.", "Try again" |
+| Page not found | "Page not found", "There's no page at this address.", "Go to Canja" (to `/`) |
+| Couldn't reach Canja | "Couldn't reach Canja", "Check your connection and try again.", "Try again" |
 | No access to this account | The bar outside the shell; "No access to this account", "You don't have access to this account.", "Go to your accounts" (to `/`) |
 | This account couldn't load | The bar outside the shell; "This account couldn't load", "Check your connection and try again.", "Try again", the reference if there's one |
 | This page couldn't load | In the shell, where the page would be |
@@ -77,8 +77,8 @@ flowchart TD
 | `reload` | Reload | Recarregar |
 | `notFoundTitle` | Page not found | Página não encontrada |
 | `notFoundBody` | There's no page at this address. | Não há nenhuma página neste endereço. |
-| `goToCanja` | Go to lume | Ir para o lume |
-| `unreachableTitle` | Couldn't reach lume | Não foi possível contactar o lume |
+| `goToCanja` | Go to Canja | Ir para a Canja |
+| `unreachableTitle` | Couldn't reach Canja | Não foi possível contactar a Canja |
 | `checkConnection` | Check your connection and try again. | Verifique a ligação e tente de novo. |
 | `accountNoAccessTitle` | No access to this account | Sem acesso a esta conta |
 | `accountNoAccessBody` | You don't have access to this account. | Não tem acesso a esta conta. |
@@ -104,8 +104,8 @@ feature's own codes are in its page docs.
 | `command.already_done` | This was already saved. Reload to see it. | Isto já foi guardado. Recarregue para o ver. |
 | `request.invalid` | Check the fields marked. | Verifique os campos assinalados. |
 | `server.error` | Something went wrong on our side. Try again, and if it keeps happening, send us the reference. | Algo correu mal do nosso lado. Tente de novo e, se continuar, envie-nos a referência. |
-| `server.unavailable` | lume is restarting. Try again in a minute. | O lume está a reiniciar. Tente de novo daqui a um minuto. |
-| `client.api.unreachable` | Couldn't reach lume. Check your connection and try again. | Não foi possível contactar o lume. Verifique a ligação e tente de novo. |
+| `server.unavailable` | Canja is restarting. Try again in a minute. | A Canja está a reiniciar. Tente de novo daqui a um minuto. |
+| `client.api.unreachable` | Couldn't reach Canja. Check your connection and try again. | Não foi possível contactar a Canja. Verifique a ligação e tente de novo. |
 | `client.api.unexpected` | Something went wrong on our side. Try again, and if it keeps happening, send us the reference. | Algo correu mal do nosso lado. Tente de novo e, se continuar, envie-nos a referência. |
 | `email.required` | Enter your email. | Escreva o seu email. |
 | `email.too_long` | Up to {{max}} characters. | Até {{max}} caracteres. |

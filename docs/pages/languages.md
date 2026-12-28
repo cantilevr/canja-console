@@ -43,7 +43,7 @@ Made of `Page`, `PageHeader`, and the form, with `LanguagesField` (`ui/`'s `Chec
 - **One language** hides every language switch: Console's `TranslatedField`, on a wine, and
   canja-cellar's, for buyers.
 - Settings shows it as "Languages", after Shared link.
-- The tab's title is "Languages · Casa Ferreira · lume".
+- The tab's title is "Languages · Casa Ferreira · Canja".
 
 ## States
 

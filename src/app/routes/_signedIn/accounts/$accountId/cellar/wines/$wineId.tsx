@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_signedIn/accounts/$accountId/cellar/wine
   head: ({ match, params }) => ({
     meta: [
       {
-        title: `${wineTitleIn(match.context.queryClient, params.accountId, params.wineId)} · ${accountName(match.context.queryClient, params.accountId)} · lume`,
+        title: `${wineTitleIn(match.context.queryClient, params.accountId, params.wineId)} · ${accountName(match.context.queryClient, params.accountId)} · Canja`,
       },
     ],
   }),

@@ -121,8 +121,8 @@ version, tag or release, and a rebased branch needs no rebuild.
 
 | Environment | Console | Built from | API |
 |---|---|---|---|
-| Production | `console.lumeserve.com` | `main`, so a commit reaches it when `main` is fast-forwarded (doc-6, Until staging exists) or a pull request merges into it | `api.lumeserve.com` |
-| Staging, once it exists | `console.staging.lumeserve.com` | The running milestone's integration branch, given that address as a Cloudflare branch domain | `api.staging.lumeserve.com` |
+| Production | `console.canja.pt` | `main`, so a commit reaches it when `main` is fast-forwarded (doc-6, Until staging exists) or a pull request merges into it | `api.canja.pt` |
+| Staging, once it exists | `console.staging.canja.pt` | The running milestone's integration branch, given that address as a Cloudflare branch domain | `api.staging.canja.pt` |
 
 `deployment.yml` runs on every push to `main` and shows it in GitHub as a deployment of the commit,
 in the environment `production`, linking to that commit: in progress at once, then succeeded or
@@ -163,7 +163,7 @@ Cloudflare sends HSTS for the domain.
 
 The dev server reaches a local API through a `/api` proxy on its own origin, to `localhost:8080` with
 `/api` taken off, and `VITE_API_URL=/api` from `.env`, so the session cookie works without
-`console.lumeserve.com`. `vite preview`, and so the end-to-end tests, use the same proxy. A deploy sets its
+`console.canja.pt`. `vite preview`, and so the end-to-end tests, use the same proxy. A deploy sets its
 own `VITE_API_URL`, which wins over `.env`.
 
 `.env` is committed and holds only `VITE_API_URL`.

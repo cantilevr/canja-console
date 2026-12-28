@@ -81,7 +81,7 @@ side by side in `FieldColumns`, a `Separator` and `WineForm` (see `add-wine.md`)
 - **A wine that's gone:** a 404 `cellar.wine.not_found`, on opening, on any action, or when the wine
   reloads (coming back to the tab included, dropping what was typed), shows
   `PageMessage` "This wine was removed.", with "Go to Wines".
-- The tab's title is "Quinta do Crasto Reserva 2019 · Casa Ferreira · lume": the producer, name and
+- The tab's title is "Quinta do Crasto Reserva 2019 · Casa Ferreira · Canja": the producer, name and
   vintage, as far as they're set, else "Wine"; the header's title and the breadcrumb's last item are
   the same, the breadcrumb's from the cache, so a save renames it. While it loads it shows
   `WineSkeleton`.

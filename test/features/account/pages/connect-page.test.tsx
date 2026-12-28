@@ -79,7 +79,7 @@ describe("Connect an agent", () => {
     expect(screen.getByRole("button", { name: "Allow" })).toBeDefined();
     expect(screen.getByRole("button", { name: "Cancel" })).toBeDefined();
     await waitFor(() => expect(document.activeElement).toBe(title));
-    await waitFor(() => expect(document.title).toBe("Connect an agent · lume"));
+    await waitFor(() => expect(document.title).toBe("Connect an agent · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -268,7 +268,7 @@ describe("Connect an agent", () => {
     ).toBeDefined();
     expect(i18next.resolvedLanguage).toBe("pt");
     expect(Sentry.getIsolationScope().getUser()).toEqual({ id: me.id });
-    await waitFor(() => expect(document.title).toBe("Ligar um agente · lume"));
+    await waitFor(() => expect(document.title).toBe("Ligar um agente · Canja"));
   });
 
   it("changes your language from the links under the card", async () => {
@@ -296,7 +296,7 @@ describe("Connect an agent", () => {
       await screen.findByText("Claude quer trabalhar em Casa Ferreira em seu nome."),
     ).toBeDefined();
     expect(sent).toEqual([{ language: "pt" }]);
-    expect(document.title).toBe("Ligar um agente · lume");
+    expect(document.title).toBe("Ligar um agente · Canja");
   });
 
   it("changes your language from the links under the card when the request has expired", async () => {
@@ -315,13 +315,13 @@ describe("Connect an agent", () => {
 
     // then
     expect(await screen.findByRole("heading", { name: "Este pedido expirou" })).toBeDefined();
-    expect(document.title).toBe("Ligar um agente · lume");
+    expect(document.title).toBe("Ligar um agente · Canja");
   });
 
   it.each([
     ["no answer", () => noAnswer("get", "/identity/me")],
     ["a 5xx", () => refuse("get", "/identity/me", 503, "server.unavailable")],
-  ])("shows Couldn't reach lume when loading you gets %s", async (_, failure) => {
+  ])("shows Couldn't reach Canja when loading you gets %s", async (_, failure) => {
     // given
     api.use(failure());
 
@@ -329,10 +329,10 @@ describe("Connect an agent", () => {
     renderRoute(`/connect?authorization=${crypto.randomUUID()}`);
 
     // then
-    expect(await screen.findByRole("heading", { name: "Couldn't reach lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Couldn't reach Canja" })).toBeDefined();
   });
 
-  it("shows Couldn't reach lume when the request gets no answer", async () => {
+  it("shows Couldn't reach Canja when the request gets no answer", async () => {
     // given
     const id = crypto.randomUUID();
     api.use(noAnswer("get", `/identity/authorizations/${id}`));
@@ -341,7 +341,7 @@ describe("Connect an agent", () => {
     renderRoute(`/connect?authorization=${id}`, { as: anOwner() });
 
     // then
-    expect(await screen.findByRole("heading", { name: "Couldn't reach lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Couldn't reach Canja" })).toBeDefined();
   });
 
   it("shows This page couldn't load, filling the screen, on any other refusal, and loads again on Try again", async () => {

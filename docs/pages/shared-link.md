@@ -1,7 +1,7 @@
 # Shared link
 
 `/accounts/{accountId}/settings/shared-link`, in `features/account`: the account's public address,
-the name in its public links, such as `cellar.lumeserve.com/quinta-x`. It's the account's, not
+the name in its public links, such as `garrafeira.canja.pt/quinta-x`. It's the account's, not
 Cellar's, so Menu's links will use it too. It needs `account:accounts:view`; changing it needs
 `account:address:claim`.
 
@@ -15,7 +15,7 @@ product's link with Copy and Open.
 | `PUT /accounts/{accountId}/address`, `useClaimAddress` | Save |
 
 - The address is `AddressField` (`components/address-field.tsx`): a text field with
-  `cellar.lumeserve.com/` before it as a fixed prefix, which also describes it, typed in lowercase as
+  `garrafeira.canja.pt/` before it as a fixed prefix, which also describes it, typed in lowercase as
   you go, the caret kept where it was. Without an address yet (`hasAddress`), its hint is
   `addressNone`; once there's one, `addressHint`. Its rules come from the request's schema: 3 to 40
   letters, digits and single hyphens, not starting or ending with one. Being taken or reserved is the
@@ -24,7 +24,7 @@ product's link with Copy and Open.
   and sends it whole (`sends: 'whole'`), as Discard, "Saved" and asking before leaving are every
   form's. The answer is the account, which replaces it in the cache.
 - **Changing an address that's already set asks first:** "Change the shared link?", "Links already
-  sent with cellar.lumeserve.com/quinta-x stop working, and the old address can be taken by another
+  sent with garrafeira.canja.pt/quinta-x stop working, and the old address can be taken by another
   account.", with Change and Cancel. A first address doesn't ask. The field is checked before it
   asks, so an address the schema refuses shows its error without the dialog; Change awaits the save,
   as Languages' Remove does.
@@ -37,7 +37,7 @@ product's link with Copy and Open.
   or send you a cart until you add your WhatsApp." (`noWhatsappLink`), with "Add WhatsApp", to
   Details, or, without `account:details:change`, without the button.
 - Settings shows it as "Shared link", after Details.
-- The tab's title is "Shared link · Casa Ferreira · lume".
+- The tab's title is "Shared link · Casa Ferreira · Canja".
 
 ## States
 
@@ -70,5 +70,5 @@ product's link with Copy and Open.
 | `addWhatsapp`, Cellar's | Add WhatsApp | Adicionar WhatsApp |
 | `noWhatsappLink`, Cellar's | Buyers can browse, but can't contact you or send you a cart until you add your WhatsApp. | Os compradores podem ver os vinhos, mas não o podem contactar nem enviar um carrinho até adicionar o seu WhatsApp. |
 | `account.address.invalid` | Use 3 to 40 lowercase letters, digits and single hyphens, not at the start or end. | Use 3 a 40 letras minúsculas, algarismos e hífenes simples, não no início nem no fim. |
-| `account.address.reserved` | This address is lume's own. Choose another. | Este endereço é do próprio lume. Escolha outro. |
+| `account.address.reserved` | This address is Canja's own. Choose another. | Este endereço é da própria Canja. Escolha outro. |
 | `account.address.taken` | Another account has this address. Choose another. | Outra conta tem este endereço. Escolha outro. |

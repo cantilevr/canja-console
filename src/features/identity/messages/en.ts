@@ -2,7 +2,7 @@ import type { pt } from "./pt";
 
 export const en = {
   signInPage: "Sign in",
-  signInTitle: "Sign in to lume",
+  signInTitle: "Sign in to Canja",
   signInHint: "We'll email you a link to sign in, with no password.",
   email: "Email",
   emailPlaceholder: "name@example.com",
@@ -39,8 +39,8 @@ export const en = {
   disconnectFailed: "Couldn't disconnect the agent. Try again.",
   cancel: "Cancel",
   noAgentsTitle: "No agents connected",
-  noAgentsBody: "Add lume to your agent, then allow it here when it asks.",
-  mcpAddress: "lume's address for agents",
+  noAgentsBody: "Add Canja to your agent, then allow it here when it asks.",
+  mcpAddress: "Canja's address for agents",
   copy: "Copy",
   copied: "Copied",
   "identity.email.unknown": "No account uses this email. Check it, or ask whoever invited you.",

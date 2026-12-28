@@ -65,7 +65,7 @@ describe("/", () => {
     expect(router.state.location.pathname).toBe("/");
   });
 
-  it("shows Couldn't reach lume when your accounts can't load", async () => {
+  it("shows Couldn't reach Canja when your accounts can't load", async () => {
     // given
     api.use(answer("get", "/identity/me", aMe()), noAnswer("get", "/accounts"));
 
@@ -73,6 +73,6 @@ describe("/", () => {
     renderRoute("/");
 
     // then
-    expect(await screen.findByRole("heading", { name: "Couldn't reach lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Couldn't reach Canja" })).toBeDefined();
   });
 });

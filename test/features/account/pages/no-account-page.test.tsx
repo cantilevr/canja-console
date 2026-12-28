@@ -20,7 +20,7 @@ describe("No account", () => {
     expect(
       screen.getByText("When someone gives you access to an account, it shows up here."),
     ).toBeDefined();
-    expect(screen.getByText("lume")).toBeDefined();
+    expect(screen.getByText("Canja")).toBeDefined();
     expect(screen.getByText("ana@casa.pt")).toBeDefined();
     expect(screen.getAllByRole("button", { name: "Sign out" })).toHaveLength(2);
     expect(await accessibilityViolations()).toEqual([]);

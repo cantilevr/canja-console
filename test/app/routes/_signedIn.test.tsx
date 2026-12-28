@@ -135,7 +135,7 @@ describe("the signed-in layout", () => {
     expect(shownFor()).toBeGreaterThanOrEqual(PENDING_MIN_MS - 1);
   });
 
-  it("shows Couldn't reach lume when you get no answer", async () => {
+  it("shows Couldn't reach Canja when you get no answer", async () => {
     // given
     answerNoAccounts();
     api.use(noAnswer("get", "/identity/me"));
@@ -144,12 +144,12 @@ describe("the signed-in layout", () => {
     renderRoute("/");
 
     // then
-    expect(await screen.findByRole("heading", { name: "Couldn't reach lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Couldn't reach Canja" })).toBeDefined();
     expect(screen.getByText("Check your connection and try again.")).toBeDefined();
     expect(await accessibilityViolations()).toEqual([]);
   });
 
-  it("shows Couldn't reach lume on a 5xx", async () => {
+  it("shows Couldn't reach Canja on a 5xx", async () => {
     // given
     answerNoAccounts();
     api.use(refuse("get", "/identity/me", 500, "server.error"));
@@ -158,7 +158,7 @@ describe("the signed-in layout", () => {
     renderRoute("/");
 
     // then
-    expect(await screen.findByRole("heading", { name: "Couldn't reach lume" })).toBeDefined();
+    expect(await screen.findByRole("heading", { name: "Couldn't reach Canja" })).toBeDefined();
   });
 
   it("loads you again on Try again", async () => {
@@ -174,7 +174,7 @@ describe("the signed-in layout", () => {
     await user.click(tryAgain);
 
     // then
-    await waitFor(() => expect(screen.queryByText("Couldn't reach lume")).toBeNull());
+    await waitFor(() => expect(screen.queryByText("Couldn't reach Canja")).toBeNull());
     expect(router.state.status).toBe("idle");
   });
 });

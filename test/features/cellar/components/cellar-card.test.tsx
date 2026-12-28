@@ -71,7 +71,7 @@ describe("CellarCard", () => {
     const { card } = await cardOf(owner);
 
     // then
-    expect(card.getByText("cellar.lumeserve.com/quinta-x")).toBeDefined();
+    expect(card.getByText("garrafeira.canja.pt/quinta-x")).toBeDefined();
   });
 
   it("counts one wine in the singular", async () => {

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { heightOf, pointers, setPointer } from "./control-height";
 import { CopyableLink } from "@/ui/copyable-link";
 
-const HREF = "https://cellar.lumeserve.com/quinta-x";
+const HREF = "https://garrafeira.canja.pt/quinta-x";
 
 const labels = { copy: "Copy", copied: "Copied", open: "Open" };
 
@@ -15,7 +15,7 @@ describe("CopyableLink", () => {
     render(<CopyableLink href={HREF} {...labels} />);
 
     // then
-    expect(screen.getByText("cellar.lumeserve.com/quinta-x")).toBeDefined();
+    expect(screen.getByText("garrafeira.canja.pt/quinta-x")).toBeDefined();
   });
 
   it("copies the whole address, and says so", async () => {

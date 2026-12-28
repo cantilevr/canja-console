@@ -46,7 +46,7 @@ export const en = {
   changeAddress: "Change",
   "account.address.invalid":
     "Use 3 to 40 lowercase letters, digits and single hyphens, not at the start or end.",
-  "account.address.reserved": "This address is lume's own. Choose another.",
+  "account.address.reserved": "This address is Canja's own. Choose another.",
   "account.address.taken": "Another account has this address. Choose another.",
   languages: "Languages",
   languagesHint:

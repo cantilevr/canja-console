@@ -66,7 +66,7 @@ describe("Details", () => {
     expect(within(main).getByRole("heading", { level: 1, name: "Details" })).toBeDefined();
     expect(screen.getByLabelText<HTMLInputElement>("Name").value).toBe("Casa Ferreira");
     expect(screen.getByLabelText<HTMLInputElement>("WhatsApp").value).toBe("+351 912 345 678");
-    await waitFor(() => expect(document.title).toBe("Details · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Details · Casa Ferreira · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -109,7 +109,7 @@ describe("Details", () => {
       .poll(() => sent)
       .toEqual([{ name: "Adega Ferreira", whatsapp: "+351 934 567 890", version: 1 }]);
     expect(await screen.findByText("Saved")).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Details · Adega Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Details · Adega Ferreira · Canja"));
     await router.navigate({ to: "/accounts/$accountId", params: { accountId: account.id } });
     expect(await screen.findByRole("heading", { level: 1, name: "Adega Ferreira" })).toBeDefined();
     expect(screen.getByText("+351 934 567 890")).toBeDefined();
@@ -272,7 +272,7 @@ describe("Details", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Detalhes" })).toBeDefined();
     expect(screen.getByText("Em formato internacional, como +351 912 345 678.")).toBeDefined();
     expect(screen.getByRole("button", { name: "Guardar" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Detalhes · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Detalhes · Casa Ferreira · Canja"));
   });
 
   it("has a skeleton of its header, logo and fields", () => {

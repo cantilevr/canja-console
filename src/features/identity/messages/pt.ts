@@ -1,6 +1,6 @@
 export const pt = {
   signInPage: "Entrar",
-  signInTitle: "Entrar no lume",
+  signInTitle: "Entrar na Canja",
   signInHint: "Enviamos-lhe um link para entrar, sem palavra-passe.",
   email: "Email",
   emailPlaceholder: "nome@exemplo.pt",
@@ -37,8 +37,8 @@ export const pt = {
   disconnectFailed: "Não foi possível desligar o agente. Tente de novo.",
   cancel: "Cancelar",
   noAgentsTitle: "Nenhum agente ligado",
-  noAgentsBody: "Adicione o lume ao seu agente e, quando ele pedir, permita-o aqui.",
-  mcpAddress: "Endereço do lume para agentes",
+  noAgentsBody: "Adicione a Canja ao seu agente e, quando ele pedir, permita-o aqui.",
+  mcpAddress: "Endereço da Canja para agentes",
   copy: "Copiar",
   copied: "Copiado",
   "identity.email.unknown":

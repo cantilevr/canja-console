@@ -14,14 +14,14 @@ describe("DocumentTitle", () => {
     const { router } = renderRoute(`/accounts/${account.id}/settings/agents`, {
       as: anOwnerWithout(["identity:agents:list"], account),
     });
-    await waitFor(() => expect(document.title).toBe("Agents · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Agents · Casa Ferreira · Canja"));
     const loaded = router.state.matches;
 
     // when
     await act(() => changeLanguage("pt"));
 
     // then
-    expect(document.title).toBe("Agentes · Casa Ferreira · lume");
+    expect(document.title).toBe("Agentes · Casa Ferreira · Canja");
     expect(router.state.matches).toBe(loaded);
   });
 
@@ -31,7 +31,7 @@ describe("DocumentTitle", () => {
     const { router, queryClient } = renderRoute(`/accounts/${account.id}/settings/details`, {
       as: aPerson({ accounts: [account] }),
     });
-    await waitFor(() => expect(document.title).toBe("Details · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Details · Casa Ferreira · Canja"));
     api.use(refuse("get", `/accounts/${account.id}`, 403, "access.denied"));
     await act(() => queryClient.invalidateQueries(accountQuery(account.id)));
 
@@ -51,7 +51,7 @@ describe("DocumentTitle", () => {
       answer("get", `/accounts/${account.id}/cellar/wines`, { items: [], next: null, total: 0 }),
     );
     const { router } = renderRoute(`/accounts/${account.id}/cellar/wines`, { as: owner });
-    await waitFor(() => expect(document.title).toBe("Wines · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Wines · Casa Ferreira · Canja"));
 
     // when
     act(() => router.history.push(`/accounts/${account.id}/cellar/bogus`));

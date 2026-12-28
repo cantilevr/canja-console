@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_signedIn/accounts/")({
       throw redirect({ to: "/accounts/$accountId", params: { accountId: start.home } });
     }
   },
-  head: () => ({ meta: [{ title: `${i18next.t("yourAccounts", { ns: "account" })} · lume` }] }),
+  head: () => ({ meta: [{ title: `${i18next.t("yourAccounts", { ns: "account" })} · Canja` }] }),
   pendingComponent: ChooseAccountSkeleton,
   errorComponent: UnreachableFailure,
   component: ChooseAccountPage,

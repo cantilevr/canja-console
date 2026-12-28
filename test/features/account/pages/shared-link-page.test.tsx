@@ -61,7 +61,7 @@ describe("Shared link", () => {
     expect(within(main).getByRole("heading", { level: 1, name: "Shared link" })).toBeDefined();
     expect(screen.getByRole("textbox", { name: "Address" })).toHaveProperty("value", "");
     expect(screen.getByText("Choose the address buyers will see.")).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Shared link · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Shared link · Casa Ferreira · Canja"));
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -104,7 +104,7 @@ describe("Shared link", () => {
     const dialog = await screen.findByRole("alertdialog", { name: "Change the shared link?" });
     expect(
       within(dialog).getByText(
-        "Links already sent with cellar.lumeserve.com/casa-ferreira stop working, and the old address can be taken by another account.",
+        "Links already sent with garrafeira.canja.pt/casa-ferreira stop working, and the old address can be taken by another account.",
       ),
     ).toBeDefined();
     await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
@@ -212,7 +212,7 @@ describe("Shared link", () => {
     });
     await typeAddress(user, "quinta-x", "Endereço");
     expect(screen.getByRole("heading", { level: 1, name: "Link partilhado" })).toBeDefined();
-    await waitFor(() => expect(document.title).toBe("Link partilhado · Casa Ferreira · lume"));
+    await waitFor(() => expect(document.title).toBe("Link partilhado · Casa Ferreira · Canja"));
 
     // when
     await user.click(screen.getByRole("button", { name: "Guardar" }));
@@ -227,7 +227,7 @@ describe("Shared link", () => {
     await openAsOwner({ address: "quinta-x", products: ["cellar"] });
 
     // then
-    expect(theCellarLine().getByText("cellar.lumeserve.com/quinta-x")).toBeDefined();
+    expect(theCellarLine().getByText("garrafeira.canja.pt/quinta-x")).toBeDefined();
     expect(await accessibilityViolations()).toEqual([]);
   });
 
@@ -249,7 +249,7 @@ describe("Shared link", () => {
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     // then
-    expect(await screen.findByText("cellar.lumeserve.com/quinta-x")).toBeDefined();
+    expect(await screen.findByText("garrafeira.canja.pt/quinta-x")).toBeDefined();
     expect(cellarLine()).not.toBeNull();
   });
 
@@ -288,7 +288,7 @@ describe("Shared link", () => {
     renderRoute(`/accounts/${someone.accounts[0]?.id}/settings/shared-link`, { as: someone });
 
     // then
-    expect(await screen.findByText("cellar.lumeserve.com/quinta-x")).toBeDefined();
+    expect(await screen.findByText("garrafeira.canja.pt/quinta-x")).toBeDefined();
     const line = theCellarLine();
     expect(line.queryByRole("button")).toBeNull();
     expect(line.queryByRole("link")).toBeNull();
